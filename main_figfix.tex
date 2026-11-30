@@ -205,14 +205,14 @@ We begin with a general overview of the fiducial run (3.1), then discuss the com
 % \textcolor{red}{the velocity vectors need to be less numerous / more visible - decrease the frequency and increase size for the quivers.put back the x/y ticks (1.kpc etc).for all the figures: make fontsize bigger -- make comparable to the  in overleaf}
 \begin{figure}[ht!]
     \centering
-    \includegraphics[width=\linewidth]{fig1_mstar.png}
+    \includegraphics[width=\linewidth]{fig1.png}
     \caption{Star formation efficiency of the simulation runs presented in this work (Table 2). The color of each line indicates the feedback physics included, while the linestyle encodes the metallicity of the gas. The vertical dashed line indicates the detonation of the first supernova at t = 6.3 Myr. The horizontal dashed line shows the peak SFE achieved by the fiducial run $\mathtt{SNeRHD,f}$.}
     \label{fig:mstar_runs}
 \end{figure}
 
 \begin{figure*}[ht!]
     \centering
-    \includegraphics[width=\linewidth]{fig2_snapshots.png}
+    \includegraphics[width=\linewidth]{fig2.png}
     \caption{Snapshots of the fiducial simulation at t = 5, 10, 15, and 20 Myr. Top row: projected gas surface density, with the mass-weighted gas velocity shown as arrows (the key in each panel gives that panel's scale) and star clusters marked as cyan stars. Bottom row: the phase of the ISM in density--temperature space, colored by the mass-weighted H$^+$ mass fraction. The horizontal dashed lines indicate the demarcation between the cold, warm, and hot phases.}
     \label{fig:mstar_evolution}
 \end{figure*}
@@ -242,7 +242,7 @@ In the following section, we discuss the relative contributions of radiation and
 \subsubsection{Bulk properties of outflows}\label{sec:bulk}
 \begin{figure*}[ht!]
     \centering
-    \includegraphics[width=\linewidth]{fig2.png}
+    \includegraphics[width=\linewidth]{fig3.png}
     \caption{Bulk properties of the feedback-driven outflows in the fiducial simulation, with the vertical line marking $t_\mathrm{det}$. From left to right, the panels show a) the average velocity, b) mass outflow rate, c) momentum outflow rate and d) energy outflow rate.  The grey horizontal line in panel a) shows the escape velocity from the gravitational potential at r = 1kpc ($665\ \mathrm{km\ s^{-1}}$, including both the baryons and the dark matter halo). The grey lines in panels b-d are reference values calculated from the analytically derived expectations of the momentum and energy shed into the interstellar medium from detonating supernovae.
     % \textcolor{red}{rearrange this+6,7 to be m,v,p,e, add a) b) c) d)}
     }
@@ -299,7 +299,7 @@ Because so little of this energy is lost to radiation, the winds retain the full
 \subsection{Comparing radiative and supernova feedback}
 \begin{figure*}[ht!]
     \centering
-    \includegraphics[width=\linewidth]{fig4_snapshots.png}
+    \includegraphics[width=\linewidth]{fig4.png}
     \caption{The $\mathtt{HD}$, $\mathtt{RHDOnly}$, $\mathtt{SNeOnly}$ and fiducial ($\mathtt{SNeRHD}$) runs at $t \sim 10$ Myr. Top row: projected gas surface density, with the mass-weighted gas velocity shown as arrows (the key in each panel gives that panel's scale) and star clusters marked as cyan stars. Bottom row: the density--temperature phase diagram, colored by the mass-weighted H$^+$ mass fraction; the horizontal dashed lines indicate the demarcation between the cold, warm, and hot phases. In the control ($\mathtt{HD}$) and radiation-only ($\mathtt{RHDOnly}$) runs, the interstellar gas remains dense, gravitationally bound, and with primarily inward flow direction. On the other hand, the gas in the $\mathtt{SNeOnly}$ run has been dispersed by supernovae and is moving radially outward.}
     \label{fig:feedback_snapshots}
 \end{figure*}
@@ -332,7 +332,7 @@ Taken together, these results indicate that supernova feedback is the mechanism 
 
 \begin{figure*}[ht!]
     \centering
-    \includegraphics[width=\linewidth]{fig4.png}
+    \includegraphics[width=\linewidth]{fig5.png}
     \caption{Left to right: the average outflow velocity averaged between $t_\mathrm{det}$ and $t = 20$ Myr, total mass, momentum and energy carried by the outflows through a spherical surface placed at r = 1 kpc. The error bars on each data point in the velocity panel indicate the 1-$\sigma$ variation of the velocity. The $\mathtt{HD}$ and $\mathtt{RHDOnly}$ runs do not launch an outflow, while the runs with supernova feedback have outflows. The marker colors indicate the phase of the gas, and the grey horizontal lines in the mass, momentum and energy panels show the maximum theoretical yields. 
     % \textcolor{red}{separate by thermal and kinetic energy -- circle vs square, and that will enable separating out what are the radiative energy losses vs kinetic}
 }
@@ -341,7 +341,7 @@ Taken together, these results indicate that supernova feedback is the mechanism 
 
 \begin{figure*}[ht!]
     \centering
-    \includegraphics[width=\linewidth]{fig6_snapshots.png}
+    \includegraphics[width=\linewidth]{fig6.png}
     \caption{The $\mathtt{SNeRHD}$ runs at $0.01\,Z_\odot$ (fiducial), $0.1\,Z_\odot$ and $Z_\odot$ at $t \sim 10$ Myr. Top row: gas surface density projected along $z$ (the $x$--$y$ plane), with the mass-weighted gas velocity shown as arrows (the key in each panel gives that panel's scale) and star clusters marked as cyan stars. Second row: the volume-averaged temperature along $z$, $\langle T\rangle_V$, with the same velocity arrows and sink particles as the top row. Bottom row: the density--temperature phase diagram, colored by the mass-weighted H$^+$ mass fraction; the horizontal dashed lines indicate the demarcation between the cold, warm, and hot phases.}
     \label{fig:postage_fbks}
 \end{figure*}
@@ -352,7 +352,7 @@ Star formation histories show that supernovae halt star formation, but not how r
 \subsubsection{Phase structure of outflows}
 \begin{figure*}[hb!]
     \centering
-    \includegraphics[width=\linewidth]{fig6.png}
+    \includegraphics[width=\linewidth]{fig7.png}
     \caption{Bulk properties of the outflows in the $\mathtt{SNeRHD}$ runs at $0.01\,Z_\odot$ (fiducial), $0.1\,Z_\odot$ and $Z_\odot$ (the runs shown in Figure \ref{fig:postage_fbks}), measured through a spherical surface placed at $r = 1$ kpc. Left to right: the time-averaged outflow velocity $\overline{\langle v_\mathrm{out}\rangle}$, and the total mass $M_\mathrm{out}$, momentum $p_\mathrm{out}$ and energy $E_\mathrm{out}$ carried by the outflows between $t_\mathrm{det}$ and $t = 20$ Myr. The marker colors indicate the phase of the gas, as in Figure \ref{fig:phase_diagram}: all gas (black), HIM (pink), warm neutral medium (WNM, filled green), warm ionized medium (WIM, open green) and cold neutral medium (CNM, blue). The error bars in the velocity panel indicate the 1-$\sigma$ variation of the velocity, and the grey horizontal line marks the escape velocity. The grey lines in the mass, momentum and energy panels show the maximum theoretical yields from the supernovae in each run.}
     \label{fig:outflow_phases}
 \end{figure*}
@@ -384,7 +384,7 @@ The ability of gas to cool effectively is strongly sensitive to its metallicity,
 \subsection{Photon escape fractions}
 \begin{figure*}
     \centering
-    \includegraphics[width=\linewidth]{fig7.png}
+    \includegraphics[width=\linewidth]{fig8.png}
     \caption{Escape fraction, $f_\mathrm{esc}$ of photons in the EUV (left), Lyman Werner (middle) and photoelectric (right) bands, for the runs with radiation feedback. The color of the lines indicates feedback physics, and the line style  encodes the metallicity: the fiducial metallicity is $Z = 0.01\,Z_\odot$, which is also the metallicity of the $\mathtt{RHDOnly}$ run. $f_\mathrm{esc}$ is systematically higher in the lower energy bands and shows a strong dependence on metallicity. The presence of supernovae boosts the escape fraction.}
     \label{fig:fesc}
 \end{figure*}
@@ -443,7 +443,7 @@ If the UV-bright galaxies observed by JWST at Cosmic Dawn go through a similar p
 \subsection{Outflow properties as a function of metallicity}
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=\linewidth]{fig8_stacked.png}
+    \includegraphics[width=\linewidth]{fig9.png}
     \caption{Visual-band extinction of the system, $A_\mathrm{V}$ (top) and rest-frame absolute UV magnitude, $M_\mathrm{UV}$ (bottom) for the same simulations shown in Figure \ref{fig:fesc}. The black lines are runs with both supernova and radiation feedback, while the red line is just RHDOnly. The linestyles show the different metallicities of the gas}
     \label{fig:av_muv}
 \end{figure}
@@ -505,7 +505,7 @@ The higher SFE in our simulations in comparison to \cite{2025MNRAS.540.3350A} re
 
 \begin{figure}%[ht!]
     \centering
-    \includegraphics[width=\linewidth]{fig10_ekin.png}
+    \includegraphics[width=\linewidth]{fig10.png}
     \caption{Specific kinetic energy, $\frac{1}{2}v^2 = e_\mathrm{init} - \Phi(R)$, of gas launched from $R_\mathrm{launch} = 1$ kpc as it moves out through the potential of the starburst and its dark matter halo. Black lines are trajectories labelled by their launch velocity; the grey curve is the escape trajectory ($e_\mathrm{init} = 0$), and the vertical line marks the virial radius. The colored lines show the outflow phases of the fiducial simulation, launched at the median of $\langle v_\mathrm{out}\rangle$ over $6.7-20$ Myr (dashed pink: HIM; dashed green: WIM; solid green: WNM), and the shaded regions span $\pm 1\sigma$ of the velocity over the same period. Bound gas reaches $R_\mathrm{max}$ where its curve drops to zero.}
     \label{fig:etot}
 \end{figure}
@@ -530,7 +530,7 @@ Figure \ref{fig:outflow_phases} shows that the phases of the outflow have dramat
 
 \begin{figure}[ht!]
     \centering
-    \includegraphics[width=\linewidth]{fig10.png}
+    \includegraphics[width=\linewidth]{fig11.png}
     \caption{Stellar mass formed in the simulations as a function of resolution. The line color indicates the feedback physics, and the thickness encodes the resolution of each run. Across all four physics cases, the star formation efficiency is consistent across the resolutions, indicating that the simulations are numerically converged.}
     \label{fig:resolution}
 \end{figure}
