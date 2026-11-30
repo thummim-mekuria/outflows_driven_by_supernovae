@@ -206,7 +206,7 @@ We begin with a general overview of the fiducial run (3.1), then discuss the com
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=\linewidth]{fig1_mstar.png}
-    \caption{Star formation efficiency of the simulation runs presented in this work (Table 2). The color of each line indicates the feedback physics included, while the linestyle encodes the metallicity of the gas. The vertical dashed line indicates the detonation of the first supernova at t = 6.3 Myr. The horizontal dashed line shows the peak SFE achieved by the fiducial run $\mathtt{SNeRHD,f}$.}
+    \caption{Stellar mass formed (left axis) and star formation efficiency (right axis) of the simulations presented in this work (Table 2). The color of each line indicates the feedback physics included, while the linestyle encodes the metallicity of the gas. The vertical dashed line indicates the detonation of the first supernova at t = 6.3 Myr. The horizontal dashed line shows the peak SFE achieved by the fiducial run $\mathtt{SNeRHD,f}$.}
     \label{fig:mstar_runs}
 \end{figure}
 
@@ -228,7 +228,7 @@ where $\Sigma$ is the surface density of the gas, and the terms in the numerator
     \Gamma_\mathrm{UV} = \frac{L_\mathrm{UV}/M_* }{4\pi c G\Sigma}.
 \end{align}
 Cloud-scale RHD simulations \citep{2024ApJ...967L..28M} show that radiation feedback is unable to regulate star formation in gas that has surface densities exceeding $\Sigma_\mathrm{crit} \sim 10^3 M_\odot \mathrm{pc^{-2}}$, at which the outward pressure exerted on the gas by UV photons absorbed by dust is balanced by the inward pressure from gravitational collapse.
-In the above expression, the specific UV luminosity of a newly formed star cluster is $L_\mathrm{UV}/M_* = 900\ L_\odot M_\odot^{-1}$ (for a \citealt{2003PASP..115..763C} Chabrier IMF). $\Sigma$ is the surface density of gas in the ISM, G is the gravitational constant, and c is the speed of light. Gas with surface densities in excess of $\Sigma_\mathrm{crit} \gtrsim 10^3 M_\odot\ \mathrm{pc^{-2}}$ would have $\Gamma_\mathrm{UV}$ less than unity, favoring gravitational contraction. 
+In the above expression, the specific UV luminosity of a newly formed star cluster is $L_\mathrm{UV}/M_* = 900\ L_\odot M_\odot^{-1}$ (for a \citealt{2003PASP..115..763C} Chabrier IMF). $\Sigma$ is the surface density of gas in the ISM, $G$ is the gravitational constant, and c is the speed of light. Gas with surface densities in excess of $\Sigma_\mathrm{crit} \gtrsim 10^3 M_\odot\ \mathrm{pc^{-2}}$ would have $\Gamma_\mathrm{UV}$ less than unity, favoring gravitational contraction. 
 
 Given the initial conditions of the cloud, the gas freefall time is $t_\mathrm{ff} \approx 2.5\ \mathrm{Myr}$, and the snapshots in Figure \ref{fig:mstar_evolution} are taken at $t = (2,4,6,8) \times t_\mathrm{ff}$, which correspond to 5, 10, 15, and 20 Myr. The evolution of the fiducial run, $\fidsim$, falls into three eras, which we describe in turn from the perspective of the stars and then of the gas.
 
@@ -410,7 +410,7 @@ where $Q_*$ is the amount of ionizing radiation emitted by the stellar populatio
 \begin{align}
     \bar{n}_\mathrm{H}(z) = \frac{X_\mathrm{H} \Omega_b \rho_{c,0} (1+z)^3}{m_\mathrm{H}} = \frac{3 X_\mathrm{H} \Omega_b H_0^2 (1+z)^3}{8\pi G m_\mathrm{H}},
 \end{align}
-where $\rho_{c,0}$ is the critical density today. For a $\Lambda$CDM universe with $\Omega_b = 0.049$ \citep{2020A&A...641A...6P}, $H_0 = 70\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$\textcolor{magenta}{(needs to be double-checked) $H_0=70$ does not match the Planck 2018 value of $67.4\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$ cited just above for $\Omega_b$ -- confirm whether $H_0=70$ should be updated to match, or cite a separate source for this specific round value} and $X_\mathrm{H} = 0.76$, we get $n_z = \bar{n}_\mathrm{H}(10) = 2.7\times 10^{-4}\ \mathrm{cm^{-3}}$. 
+where $\rho_{c,0}$ is the critical density today. For a $\Lambda$CDM universe with $\Omega_b = 0.049$ \citep{2020A&A...641A...6P}, $H_0 = 67.4\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$ and $X_\mathrm{H} = 0.76$, we get $n_z = \bar{n}_\mathrm{H}(10) = 2.7\times 10^{-4}\ \mathrm{cm^{-3}}$. 
 % We use $\Omega_b$ rather than $\Omega_m$ here because $n_z$ is the number density of baryonic hydrogen available to be ionized; dark matter does not contribute. 
 Since $\rho_c(z) \approx \Omega_m \rho_{c,0}(1+z)^3$ at these redshifts, $n_z$ is related to the critical density $\rho_c(z)$ used for the NFW halo below (Section \ref{sec:rainback}) by $n_z \approx (\Omega_b/\Omega_m)(X_\mathrm{H}/m_\mathrm{H})\,\rho_c(z)$, i.e.\ the two differ by the cosmic baryon fraction.
 
@@ -428,6 +428,10 @@ Q_*(t) &= \frac{f_\mathrm{esc,EUV}(t)\,L_\mathrm{EUV}(t)}{\langle h\nu \rangle},
 where $\langle h\nu \rangle = 18\ \mathrm{eV}$ is the average photon energy in our LyC band \citep{2025ApJ...987...12M}. At each simulation snapshot, $f_\mathrm{esc,EUV}(t)$ is measured from the angle-averaged dust and HI column density as in Section \ref{sec:bulk}, and $L_\mathrm{EUV}(t)$ is the intrinsic EUV luminosity summed directly over the sink particles' tabulated $\Psi_\mathrm{EUV}(t_\mathrm{age})M_*$ output. We numerically integrate $Q_*(t)$ over the 20 Myr run to obtain $N_\gamma(t)$ and evaluate Equation \ref{eq:bubble_pc} at $t=20$ Myr.
 
 Over the full run, the fiducial ($\mathtt{SNeRHD}$) simulation emits and leaks $N_\gamma \approx 1.7\times10^{70}$ ionizing photons, producing an ionized bubble radius of approximately $0.80\ \mathrm{Mpc}$. The $Z=Z_\odot$ run, whose higher dust content gives it a lower $f_\mathrm{esc,EUV}$, leaks far fewer photons ($N_\gamma \approx 6.9\times10^{68}$) and so produces a smaller bubble of $0.27\ \mathrm{Mpc}$. 
+
+\begin{equation}
+    R_{\rm ion} = 0.8 \left(\frac{n_{z}}{2.7 \times 10^{-4} \, \rm cm^{-3}}  \right)^{-1/3} \, \rm Mpc
+\end{equation}
 % \textcolor{limegreen}{(needs to be double-checked) the $0.1\,Z_\odot$ run's bubble radius could not be recomputed this way, since its raw simulation snapshots (needed for $f_\mathrm{esc,EUV}(t)$ and $L_\mathrm{EUV}(t)$) are not available locally -- track down that run's output, or else remove/caveat the missing data point}
 % \textcolor{green}{what is the half-light radius of the system}
 % A single UV-bright starburst of this kind would therefore ionize a Mpc-scale region of the IGM on its own -- somewhat smaller than the bubble sizes predicted around individual UV-bright galaxies of similar magnitude in the semi-numeric IGM simulations of \citet{2024MNRAS.528.4872L}
