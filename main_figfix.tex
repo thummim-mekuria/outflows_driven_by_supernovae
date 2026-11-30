@@ -232,11 +232,11 @@ In the above expression, the specific UV luminosity of a newly formed star clust
 
 Given the initial conditions of the cloud, the gas freefall time is $t_\mathrm{ff} \approx 2.5\ \mathrm{Myr}$, and the snapshots in Figure \ref{fig:mstar_evolution} are taken at $t = (2,4,6,8) \times t_\mathrm{ff}$, which correspond to 5, 10, 15, and 20 Myr. The evolution of the fiducial run, $\fidsim$, falls into three eras, which we describe in turn from the perspective of the stars and then of the gas.
 
-\textit{Gravitational collapse ($t < t_\mathrm{det} = 6.3$ Myr).} The first star clusters form within the first 1 Myr. Because the gas surface density exceeds $\Sigma_\mathrm{crit}$, $\Gamma_\mathrm{UV} < 1$ and star formation proceeds essentially unimpeded: by $5\ \mathrm{Myr}$, $1.1\times10^{10}\ M_\odot$ of star clusters ($64\%$ of the initial gas mass) have already formed, primarily in the center of the domain. The gas, meanwhile, is dominated by gravitational contraction, aided by supersonic shocks that compress it into dense filaments. At 5 Myr it is undergoing global radial infall, and the filaments funnel gas into the center of the domain, fueling continued star formation.
+\textit{Gravitational collapse ($t < t_\mathrm{det} = 6.3$ Myr):} The first star clusters form within the first 1 Myr. Because the gas surface density exceeds $\Sigma_\mathrm{crit}$, $\Gamma_\mathrm{UV} < 1$ and star formation proceeds essentially unimpeded: by $5\ \mathrm{Myr}$, $1.1\times10^{10}\ M_\odot$ of star clusters ($64\%$ of the initial gas mass) have already formed, primarily in the center of the domain. The gas, meanwhile, is dominated by gravitational contraction, aided by supersonic shocks that compress it into dense filaments. At 5 Myr it is undergoing global radial infall, and the filaments funnel gas into the center of the domain, fueling continued star formation.
 
 \textit{Supernova onset ($t_\mathrm{det} < t \lesssim 10$ Myr).} Once the first supernovae detonate, star formation stops, and the stellar mass plateaus at $\epsilon_* \approx 0.76$ (Figure \ref{fig:mstar_runs}). For the gas, feedback now dominates over gravity: by 10 Myr, its large-scale velocity is radially outward.
 
-\textit{Dispersal ($10-20$ Myr).} No new stars form, and the star clusters remain as a tightly bound system. The feedback-driven winds remove $\sim 1.5\times 10^9\ M_\odot$ of gas between 10 and 15 Myr, leaving behind diffuse tendrils in place of dense filaments. An additional $4\times 10^8\ M_\odot$ of gas is lost between $15-20$ Myr, and the remaining gas is at the periphery and moving outward. By $t= 20$ Myr, there is $2\times 10^8\ M_\odot$ ($1\%$ of $M_\mathrm{g,0}$) left in the simulation box, around an unobscured set of star clusters.
+\textit{Dispersal ($10-20$ Myr):} No new stars form, and the star clusters remain as a tightly bound system. The feedback-driven winds remove $\sim 1.5\times 10^9\ M_\odot$ of gas between 10 and 15 Myr, leaving behind diffuse tendrils in place of dense filaments. An additional $4\times 10^8\ M_\odot$ of gas is lost between $15-20$ Myr, and the remaining gas is at the periphery and moving outward. By $t= 20$ Myr, there is $2\times 10^8\ M_\odot$ ($1\%$ of $M_\mathrm{g,0}$) left in the simulation box, around an unobscured set of star clusters.
 
 In the following section, we discuss the relative contributions of radiation and supernova feedback in shaping the dispersal of the interstellar medium (ISM).
 \subsubsection{Bulk properties of outflows}\label{sec:bulk}
@@ -260,7 +260,7 @@ Figure \ref{fig:outflow_rates} shows the temporal evolution of $\dot{M}_\mathrm{
 Due to the continuous deposition of momentum by the supernovae, a steady outflow rate of $\langle \dot{M}_\mathrm{out} \rangle \sim 3\times 10^8 M_\odot \ \mathrm{Myr^{-1}}$ is maintained for about 5 Myr. After $t = 13$ Myr, $\dot{M}_\mathrm{out}$ begins to decline, as there is progressively less gas left in the domain interior to $r = 1\ \mathrm{kpc}$ (Figure \ref{fig:mstar_evolution}). 
 % \textcolor{red}{compare to \citep{2026ApJ..1000..158C}}
 
-The mass-averaged outflow velocity is given by:
+The mass-averaged radial outflow velocity is given by:
 \begin{align}
 \langle v \rangle _\mathrm{out} = \frac{\int_{\partial S} \rho \ (v \cdot \hat{n})\ \mathcal{H}(v\cdot \hat{n})(v\cdot \hat{r})\ dA}{\int_{\partial S} \rho \ (v \cdot \hat{n})\ \mathcal{H}(v\cdot \hat{n})\ dA},
 \end{align}
