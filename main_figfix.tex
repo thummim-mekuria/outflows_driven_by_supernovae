@@ -406,7 +406,7 @@ Since most of the ionizing photons leave the system once the gas has been cleare
     R_\mathrm{ion} = \left(\frac{3Q_*}{4\pi n_z^2 \alpha_B}\right)^{1/3}, \label{eq:bubble_eq}
 \end{align}
 
-where $Q_*$ is the amount of ionizing radiation emitted by the stellar population, and $\alpha_B = 2.6\times10^{-13}\ \mathrm{cm^3\ s^{-1}}$ is the HI case-B recombination rate coefficient at T = $10^4$ K. The average hydrogen number density of the IGM at redshift $z$ is
+where $Q_*$ is the amount of ionizing radiation emitted by the stellar population, and $\alpha_B = 1.6\times10^{-13}\ \mathrm{cm^3\ s^{-1}}$ is the HI case-B recombination rate coefficient at $T = 2\times10^4$ K, the characteristic post-ionization-front temperature of photoheated IGM gas during reionization \citep{2019ApJ...874..154D}, rather than the generic $10^4$ K value. The average hydrogen number density of the IGM at redshift $z$ is
 \begin{align}
     \bar{n}_\mathrm{H}(z) = \frac{X_\mathrm{H} \Omega_b \rho_{c,0} (1+z)^3}{m_\mathrm{H}} = \frac{3 X_\mathrm{H} \Omega_b H_0^2 (1+z)^3}{8\pi G m_\mathrm{H}},
 \end{align}
@@ -414,12 +414,7 @@ where $\rho_{c,0}$ is the critical density today. For a $\Lambda$CDM universe wi
 % We use $\Omega_b$ rather than $\Omega_m$ here because $n_z$ is the number density of baryonic hydrogen available to be ionized; dark matter does not contribute. 
 Since $\rho_c(z) \approx \Omega_m \rho_{c,0}(1+z)^3$ at these redshifts, $n_z$ is related to the critical density $\rho_c(z)$ used for the NFW halo below (Section \ref{sec:rainback}) by $n_z \approx (\Omega_b/\Omega_m)(X_\mathrm{H}/m_\mathrm{H})\,\rho_c(z)$, i.e.\ the two differ by the cosmic baryon fraction.
 
-Note that $n_z$ is the mean density of the diffuse IGM at $z=10$, whereas the starburst itself likely sits in a denser local environment -- for instance the central regions of its host dark matter halo -- so a bubble radius computed with the cosmic-mean $n_z$ should be read as an upper limit on its true extent. Substituting the numerical value of $\alpha_B$ into Equation \ref{eq:bubble_eq} isolates this dependence on the ambient density:
-\begin{align}
-    R_\mathrm{ion} = \left(\frac{3\,Q_*}{4\pi\times2.6\times10^{-13}\ \mathrm{cm^3\ s^{-1}}}\right)^{1/3} n_z^{-2/3}. \label{eq:bubble_eq_scaling}
-\end{align}
-
-Equation \ref{eq:bubble_eq} assumes the HII region has reached ionization-recombination equilibrium, which requires the elapsed time to be much longer than the recombination time, $t_\mathrm{rec} = 1/(\alpha_B n_z) \approx 450\ \mathrm{Myr}$. This is far longer than the 20 Myr duration of our simulations, so recombinations have not yet had time to balance photon production and the equilibrium formula does not apply. Instead, the ionized volume grows in the photon-counting limit, where the number of hydrogen atoms ionized simply tracks the cumulative number of photons emitted and escaped, with recombinations neglected:
+Equation \ref{eq:bubble_eq} assumes the HII region has reached ionization-recombination equilibrium, which requires the elapsed time to be much longer than the recombination time, $t_\mathrm{rec} = 1/(\alpha_B n_z) \approx 730\ \mathrm{Myr}$. This is far longer than the 20 Myr duration of our simulations, so recombinations have not yet had time to balance photon production and the equilibrium formula does not apply. Instead, the ionized volume grows in the photon-counting limit, where the number of hydrogen atoms ionized simply tracks the cumulative number of photons emitted and escaped, with recombinations neglected:
 \begin{align}
     R_\mathrm{ion}(t) = \left(\frac{3 N_\gamma(t)}{4\pi n_z}\right)^{1/3}, \qquad N_\gamma(t) = \int_0^t Q_*(t')\,dt'. \label{eq:bubble_pc}
 \end{align}
@@ -432,11 +427,13 @@ Q_*(t) &= \frac{f_\mathrm{esc,EUV}(t)\,L_\mathrm{EUV}(t)}{\langle h\nu \rangle},
 \end{align}
 where $\langle h\nu \rangle = 18\ \mathrm{eV}$ is the average photon energy in our LyC band \citep{2025ApJ...987...12M}. At each simulation snapshot, $f_\mathrm{esc,EUV}(t)$ is measured from the angle-averaged dust and HI column density as in Section \ref{sec:bulk}, and $L_\mathrm{EUV}(t)$ is the intrinsic EUV luminosity summed directly over the sink particles' tabulated $\Psi_\mathrm{EUV}(t_\mathrm{age})M_*$ output. We numerically integrate $Q_*(t)$ over the 20 Myr run to obtain $N_\gamma(t)$ and evaluate Equation \ref{eq:bubble_pc} at $t=20$ Myr.
 
-Over the full run, the fiducial ($\mathtt{SNeRHD}$) simulation emits and leaks $N_\gamma \approx 1.7\times10^{70}$ ionizing photons, producing an ionized bubble radius of approximately $0.80\ \mathrm{Mpc}$. The $Z=Z_\odot$ run, whose higher dust content gives it a lower $f_\mathrm{esc,EUV}$, leaks far fewer photons ($N_\gamma \approx 6.9\times10^{68}$) and so produces a smaller bubble of $0.27\ \mathrm{Mpc}$. 
+Over the full run, the fiducial ($\mathtt{SNeRHD}$) simulation emits and leaks $N_\gamma \approx 1.7\times10^{70}$ ionizing photons, producing an ionized bubble radius of approximately $0.80\ \mathrm{Mpc}$. The $Z=Z_\odot$ run, whose higher dust content gives it a lower $f_\mathrm{esc,EUV}$, leaks far fewer photons ($N_\gamma \approx 6.9\times10^{68}$) and so produces a smaller bubble of $0.27\ \mathrm{Mpc}$.
 
+Note that $n_z$ is the mean density of the diffuse IGM at $z=10$, whereas the starburst itself likely sits in a denser local environment -- for instance the central regions of its host dark matter halo -- so these values should be read as upper limits on the true bubble size. Equation \ref{eq:bubble_pc} shows that, at fixed $N_\gamma$, $R_\mathrm{ion}\propto n_z^{-1/3}$; for the fiducial run this reduces to
 \begin{equation}
-    R_{\rm ion} = 0.8 \left(\frac{n_{z}}{2.7 \times 10^{-4} \, \rm cm^{-3}}  \right)^{-1/3} \, \rm Mpc
+    R_{\rm ion} = 0.8 \left(\frac{n_{z}}{2.7 \times 10^{-4} \, \rm cm^{-3}}  \right)^{-1/3} \, \rm Mpc, \label{eq:bubble_pc_scaling}
 \end{equation}
+which can be rescaled for a different assumed ambient density.
 % \textcolor{limegreen}{(needs to be double-checked) the $0.1\,Z_\odot$ run's bubble radius could not be recomputed this way, since its raw simulation snapshots (needed for $f_\mathrm{esc,EUV}(t)$ and $L_\mathrm{EUV}(t)$) are not available locally -- track down that run's output, or else remove/caveat the missing data point}
 % \textcolor{green}{what is the half-light radius of the system}
 % A single UV-bright starburst of this kind would therefore ionize a Mpc-scale region of the IGM on its own -- somewhat smaller than the bubble sizes predicted around individual UV-bright galaxies of similar magnitude in the semi-numeric IGM simulations of \citet{2024MNRAS.528.4872L}
