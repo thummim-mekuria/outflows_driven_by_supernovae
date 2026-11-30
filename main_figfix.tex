@@ -206,7 +206,7 @@ We begin with a general overview of the fiducial run (3.1), then discuss the com
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=\linewidth]{fig1.png}
-    \caption{Star formation efficiency of the simulation runs presented in this work (Table 2). The color of each line indicates the feedback physics included, while the linestyle encodes the metallicity of the gas. The vertical dashed line indicates the detonation of the first supernova at t = 6.3 Myr. The horizontal dashed line shows the peak SFE achieved by the fiducial run $\mathtt{SNeRHD,f}$.}
+    \caption{Stellar mass formed (left axis) and star formation efficiency (right axis) of the simulations presented in this work (Table 2). The color of each line indicates the feedback physics included, while the linestyle encodes the metallicity of the gas. The vertical dashed line indicates the detonation of the first supernova at t = 6.3 Myr. The horizontal dashed line shows the peak SFE achieved by the fiducial run $\mathtt{SNeRHD,f}$.}
     \label{fig:mstar_runs}
 \end{figure}
 
@@ -228,15 +228,15 @@ where $\Sigma$ is the surface density of the gas, and the terms in the numerator
     \Gamma_\mathrm{UV} = \frac{L_\mathrm{UV}/M_* }{4\pi c G\Sigma}.
 \end{align}
 Cloud-scale RHD simulations \citep{2024ApJ...967L..28M} show that radiation feedback is unable to regulate star formation in gas that has surface densities exceeding $\Sigma_\mathrm{crit} \sim 10^3 M_\odot \mathrm{pc^{-2}}$, at which the outward pressure exerted on the gas by UV photons absorbed by dust is balanced by the inward pressure from gravitational collapse.
-In the above expression, the specific UV luminosity of a newly formed star cluster is $L_\mathrm{UV}/M_* = 900\ L_\odot M_\odot^{-1}$ (for a \citealt{2003PASP..115..763C} Chabrier IMF). $\Sigma$ is the surface density of gas in the ISM, G is the gravitational constant, and c is the speed of light. Gas with surface densities in excess of $\Sigma_\mathrm{crit} \gtrsim 10^3 M_\odot\ \mathrm{pc^{-2}}$ would have $\Gamma_\mathrm{UV}$ less than unity, favoring gravitational contraction. 
+In the above expression, the specific UV luminosity of a newly formed star cluster is $L_\mathrm{UV}/M_* = 900\ L_\odot M_\odot^{-1}$ (for a \citealt{2003PASP..115..763C} Chabrier IMF). $\Sigma$ is the surface density of gas in the ISM, $G$ is the gravitational constant, and c is the speed of light. Gas with surface densities in excess of $\Sigma_\mathrm{crit} \gtrsim 10^3 M_\odot\ \mathrm{pc^{-2}}$ would have $\Gamma_\mathrm{UV}$ less than unity, favoring gravitational contraction. 
 
 Given the initial conditions of the cloud, the gas freefall time is $t_\mathrm{ff} \approx 2.5\ \mathrm{Myr}$, and the snapshots in Figure \ref{fig:mstar_evolution} are taken at $t = (2,4,6,8) \times t_\mathrm{ff}$, which correspond to 5, 10, 15, and 20 Myr. The evolution of the fiducial run, $\fidsim$, falls into three eras, which we describe in turn from the perspective of the stars and then of the gas.
 
-\textit{Gravitational collapse ($t < t_\mathrm{det} = 6.3$ Myr).} The first star clusters form within the first 1 Myr. Because the gas surface density exceeds $\Sigma_\mathrm{crit}$, $\Gamma_\mathrm{UV} < 1$ and star formation proceeds essentially unimpeded: by $5\ \mathrm{Myr}$, $1.1\times10^{10}\ M_\odot$ of star clusters ($64\%$ of the initial gas mass) have already formed, primarily in the center of the domain. The gas, meanwhile, is dominated by gravitational contraction, aided by supersonic shocks that compress it into dense filaments. At 5 Myr it is undergoing global radial infall, and the filaments funnel gas into the center of the domain, fueling continued star formation.
+\textit{Gravitational collapse ($t < t_\mathrm{det} = 6.3$ Myr):} The first star clusters form within the first 1 Myr. Because the gas surface density exceeds $\Sigma_\mathrm{crit}$, $\Gamma_\mathrm{UV} < 1$ and star formation proceeds essentially unimpeded: by $5\ \mathrm{Myr}$, $1.1\times10^{10}\ M_\odot$ of star clusters ($64\%$ of the initial gas mass) have already formed, primarily in the center of the domain. The gas, meanwhile, is dominated by gravitational contraction, aided by supersonic shocks that compress it into dense filaments. At 5 Myr it is undergoing global radial infall, and the filaments funnel gas into the center of the domain, fueling continued star formation.
 
 \textit{Supernova onset ($t_\mathrm{det} < t \lesssim 10$ Myr).} Once the first supernovae detonate, star formation stops, and the stellar mass plateaus at $\epsilon_* \approx 0.76$ (Figure \ref{fig:mstar_runs}). For the gas, feedback now dominates over gravity: by 10 Myr, its large-scale velocity is radially outward.
 
-\textit{Dispersal ($10-20$ Myr).} No new stars form, and the star clusters remain as a tightly bound system. The feedback-driven winds remove $\sim 1.5\times 10^9\ M_\odot$ of gas between 10 and 15 Myr, leaving behind diffuse tendrils in place of dense filaments. An additional $4\times 10^8\ M_\odot$ of gas is lost between $15-20$ Myr, and the remaining gas is at the periphery and moving outward. By $t= 20$ Myr, there is $2\times 10^8\ M_\odot$ ($1\%$ of $M_\mathrm{g,0}$) left in the simulation box, around an unobscured set of star clusters.
+\textit{Dispersal ($10-20$ Myr):} No new stars form, and the star clusters remain as a tightly bound system. The feedback-driven winds remove $\sim 1.5\times 10^9\ M_\odot$ of gas between 10 and 15 Myr, leaving behind diffuse tendrils in place of dense filaments. An additional $4\times 10^8\ M_\odot$ of gas is lost between $15-20$ Myr, and the remaining gas is at the periphery and moving outward. By $t= 20$ Myr, there is $2\times 10^8\ M_\odot$ ($1\%$ of $M_\mathrm{g,0}$) left in the simulation box, around an unobscured set of star clusters.
 
 In the following section, we discuss the relative contributions of radiation and supernova feedback in shaping the dispersal of the interstellar medium (ISM).
 \subsubsection{Bulk properties of outflows}\label{sec:bulk}
@@ -260,7 +260,7 @@ Figure \ref{fig:outflow_rates} shows the temporal evolution of $\dot{M}_\mathrm{
 Due to the continuous deposition of momentum by the supernovae, a steady outflow rate of $\langle \dot{M}_\mathrm{out} \rangle \sim 3\times 10^8 M_\odot \ \mathrm{Myr^{-1}}$ is maintained for about 5 Myr. After $t = 13$ Myr, $\dot{M}_\mathrm{out}$ begins to decline, as there is progressively less gas left in the domain interior to $r = 1\ \mathrm{kpc}$ (Figure \ref{fig:mstar_evolution}). 
 % \textcolor{red}{compare to \citep{2026ApJ..1000..158C}}
 
-The mass-averaged outflow velocity is given by:
+The mass-averaged radial outflow velocity is given by:
 \begin{align}
 \langle v \rangle _\mathrm{out} = \frac{\int_{\partial S} \rho \ (v \cdot \hat{n})\ \mathcal{H}(v\cdot \hat{n})(v\cdot \hat{r})\ dA}{\int_{\partial S} \rho \ (v \cdot \hat{n})\ \mathcal{H}(v\cdot \hat{n})\ dA},
 \end{align}
@@ -410,7 +410,7 @@ where $Q_*$ is the amount of ionizing radiation emitted by the stellar populatio
 \begin{align}
     \bar{n}_\mathrm{H}(z) = \frac{X_\mathrm{H} \Omega_b \rho_{c,0} (1+z)^3}{m_\mathrm{H}} = \frac{3 X_\mathrm{H} \Omega_b H_0^2 (1+z)^3}{8\pi G m_\mathrm{H}},
 \end{align}
-where $\rho_{c,0}$ is the critical density today. For a $\Lambda$CDM universe with $\Omega_b = 0.049$ \citep{2020A&A...641A...6P}, $H_0 = 70\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$\textcolor{magenta}{(needs to be double-checked) $H_0=70$ does not match the Planck 2018 value of $67.4\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$ cited just above for $\Omega_b$ -- confirm whether $H_0=70$ should be updated to match, or cite a separate source for this specific round value} and $X_\mathrm{H} = 0.76$, we get $n_z = \bar{n}_\mathrm{H}(10) = 2.7\times 10^{-4}\ \mathrm{cm^{-3}}$. 
+where $\rho_{c,0}$ is the critical density today. For a $\Lambda$CDM universe with $\Omega_b = 0.049$ \citep{2020A&A...641A...6P}, $H_0 = 67.4\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$ and $X_\mathrm{H} = 0.76$, we get $n_z = \bar{n}_\mathrm{H}(10) = 2.7\times 10^{-4}\ \mathrm{cm^{-3}}$. 
 % We use $\Omega_b$ rather than $\Omega_m$ here because $n_z$ is the number density of baryonic hydrogen available to be ionized; dark matter does not contribute. 
 Since $\rho_c(z) \approx \Omega_m \rho_{c,0}(1+z)^3$ at these redshifts, $n_z$ is related to the critical density $\rho_c(z)$ used for the NFW halo below (Section \ref{sec:rainback}) by $n_z \approx (\Omega_b/\Omega_m)(X_\mathrm{H}/m_\mathrm{H})\,\rho_c(z)$, i.e.\ the two differ by the cosmic baryon fraction.
 
@@ -433,6 +433,10 @@ Q_*(t) &= \frac{f_\mathrm{esc,EUV}(t)\,L_\mathrm{EUV}(t)}{\langle h\nu \rangle},
 where $\langle h\nu \rangle = 18\ \mathrm{eV}$ is the average photon energy in our LyC band \citep{2025ApJ...987...12M}. At each simulation snapshot, $f_\mathrm{esc,EUV}(t)$ is measured from the angle-averaged dust and HI column density as in Section \ref{sec:bulk}, and $L_\mathrm{EUV}(t)$ is the intrinsic EUV luminosity summed directly over the sink particles' tabulated $\Psi_\mathrm{EUV}(t_\mathrm{age})M_*$ output. We numerically integrate $Q_*(t)$ over the 20 Myr run to obtain $N_\gamma(t)$ and evaluate Equation \ref{eq:bubble_pc} at $t=20$ Myr.
 
 Over the full run, the fiducial ($\mathtt{SNeRHD}$) simulation emits and leaks $N_\gamma \approx 1.7\times10^{70}$ ionizing photons, producing an ionized bubble radius of approximately $0.80\ \mathrm{Mpc}$. The $Z=Z_\odot$ run, whose higher dust content gives it a lower $f_\mathrm{esc,EUV}$, leaks far fewer photons ($N_\gamma \approx 6.9\times10^{68}$) and so produces a smaller bubble of $0.27\ \mathrm{Mpc}$. 
+
+\begin{equation}
+    R_{\rm ion} = 0.8 \left(\frac{n_{z}}{2.7 \times 10^{-4} \, \rm cm^{-3}}  \right)^{-1/3} \, \rm Mpc
+\end{equation}
 % \textcolor{limegreen}{(needs to be double-checked) the $0.1\,Z_\odot$ run's bubble radius could not be recomputed this way, since its raw simulation snapshots (needed for $f_\mathrm{esc,EUV}(t)$ and $L_\mathrm{EUV}(t)$) are not available locally -- track down that run's output, or else remove/caveat the missing data point}
 % \textcolor{green}{what is the half-light radius of the system}
 % A single UV-bright starburst of this kind would therefore ionize a Mpc-scale region of the IGM on its own -- somewhat smaller than the bubble sizes predicted around individual UV-bright galaxies of similar magnitude in the semi-numeric IGM simulations of \citet{2024MNRAS.528.4872L}
