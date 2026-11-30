@@ -221,9 +221,9 @@ We show the evolution of the fiducial run in two complementary ways. Figure \ref
 
 Whether feedback can halt the collapse is set by the ratio of the outward force that feedback exerts on the gas to the inward force of gravity. Per unit stellar mass, this ratio is
 \begin{align}\label{eq:Gamma}
-    \Gamma = \frac{\langle \dot{p}/M_*\rangle_\mathrm{rad} + \langle \dot{p}/M_*\rangle_\mathrm{SNe} + \langle \dot{p}/M_*\rangle_\mathrm{other}}{4\pi G\Sigma},
+    \Gamma = \frac{\langle \dot{p}/M_*\rangle_\mathrm{rad} + \langle \dot{p}/M_*\rangle_\mathrm{SNe} + \langle \dot{p}/M_*\rangle_\mathrm{other}}{4\pi G\Sigma_\mathrm{tot}},
 \end{align}
-where $\Sigma$ is the surface density of the gas, and the terms in the numerator are the specific momentum injection rates from radiation pressure, from supernovae, and from mechanisms not modelled here, such as radiation pressure from dust-reprocessed infrared photons, Lyman-$\alpha$ resonant scattering and protostellar jets (Section \ref{sec:caveats}). Feedback can halt the collapse when $\Gamma > 1$. Before the first supernovae detonate, the only feedback in our simulations is the radiation pressure of UV photons absorbed by dust, $\langle \dot{p}/M_*\rangle_\mathrm{rad} = L_\mathrm{UV}/(M_* c)$, which gives
+where $\Sigma_\mathrm{tot} = \Sigma_\mathrm{gas} + \Sigma_\mathrm{*}$ is the combined surface density of the gas and stars. The first term in the numerator is the specific momentum injection rates from radiation pressure, the second is the from supernovae, and the third generalizes additional momentum from mechanisms not modelled here, such as radiation pressure from dust-reprocessed infrared photons, Lyman-$\alpha$ resonant scattering and protostellar jets (Section \ref{sec:caveats}). Feedback can halt the collapse when $\Gamma > 1$. Before the first supernovae detonate, the only feedback in our simulations is the radiation pressure of UV photons absorbed by dust, $\langle \dot{p}/M_*\rangle_\mathrm{rad} = L_\mathrm{UV}/(M_* c)$, which gives
 \begin{align}\label{eq2:Guv}
     \Gamma_\mathrm{UV} = \frac{L_\mathrm{UV}/M_* }{4\pi c G\Sigma}.
 \end{align}
@@ -253,7 +253,7 @@ Once the first supernovae detonate at $t_\mathrm{det}$, gas is driven out of the
 \begin{align}
     \dot{M}_\mathrm{out} = \int_{\partial S} \rho \ (v \cdot \hat{n})\ dA
 \end{align}
-where $\rho$ is the mass density of gas in each cell, $v$ is its velocity, and $\hat{n}$ is the unit vector outward normal to the surface $\partial S$. The integral is evaluated over a spherical surface at $r = 1$ kpc, matching the surface used throughout the rest of the paper (e.g.\ Figures \ref{fig:phase_diagram} and \ref{fig:outflow_phases}), similar to \cite{2023MNRAS.521.5160M}. 
+where $\rho$ is the mass density of gas in each cell, $v$ is its velocity, and $\hat{n}$ is the unit vector outward normal to the surface $S$. The integral is evaluated over a spherical surface at $r = 1$ kpc, matching the surface used throughout the rest of the paper (e.g.\ Figures \ref{fig:phase_diagram} and \ref{fig:outflow_phases}), similar to \cite{2023MNRAS.521.5160M}. 
 
 Figure \ref{fig:outflow_rates} shows the temporal evolution of $\dot{M}_\mathrm{out}$ through a surface at $r = 1\ \mathrm{kpc}$ in the fiducial run. An initial peak in $\dot{M}_\mathrm{out}$ occurs at $t \sim 2$ Myr from turbulent velocity fluctuations in the gas, which are subsequently damped as gravity begins to dominate and accretes gas back toward the center of the simulation. A second, more prominent spike of $\dot{M}_\mathrm{out}$ occurs at $t \sim 6$ Myr, shortly after the first supernovae detonate.
 
