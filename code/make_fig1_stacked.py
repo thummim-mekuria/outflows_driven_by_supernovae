@@ -110,8 +110,8 @@ height_frac = AXES_H_PX / H2
 
 fig2 = plt.figure(figsize=(W1 / DPI, H2 / DPI), dpi=DPI)
 ax = fig2.add_axes([left_frac, bottom_frac, width_frac, height_frac])
-ax.plot(t, Gamma_sne, color="darkorange", lw=2, alpha=0.5, label=r"$\Gamma_\mathrm{SNe}$")
-ax.plot(t, Gamma_rad, color="teal", lw=2, alpha=0.5, label=r"$\Gamma_\mathrm{rad}$")
+ax.plot(t, Gamma_sne, color="pink", lw=2, alpha=1, label=r"$\Gamma_\mathrm{SNe}$")
+ax.plot(t, Gamma_rad, color="green", lw=2, alpha=1, label=r"$\Gamma_\mathrm{rad}$")
 ax.plot(t, Gamma_sum, color="k", lw=2, ls="-", label=r"$\Gamma_\mathrm{tot}$")
 ax.axhline(1, color="gray", lw=1.2, ls="-", zorder=0)
 ax.axvline(T_DET, color="gray", lw=1.3, ls="--", alpha=0.8)
@@ -144,8 +144,8 @@ col_quench = LEFT_PX + (T_QUENCH / 20.0) * (RIGHT_PX - LEFT_PX)
 for col in (col_det, col_quench):
     ax3.plot([col, col], [TOP_SPINE_PX, BOT_SPINE_PX], color="gray", lw=1.3, ls="--", alpha=0.8)
 label_row = TOP_SPINE_PX + 90   # clear of fig1's own "6.7 Myr" annotation (rows 27-63 in cropped coords)
-ax3.text(col_det - 8, label_row, r"$t_\mathrm{det}$", color="gray", fontsize=13, ha="right", va="center")
-ax3.text(col_quench + 8, label_row, r"$t_\mathrm{quench}$", color="gray", fontsize=13, ha="left", va="center")
+ax3.text(col_det - 8, label_row, r"$t_\mathrm{det}$", color="gray", fontsize=19, ha="right", va="center")
+ax3.text(col_quench + 8, label_row, r"$t_\mathrm{quench}$", color="gray", fontsize=19, ha="left", va="center")
 
 fig3.savefig("/tmp/_fig1_panel.png", dpi=DPI)
 im1_annot = mpimg.imread("/tmp/_fig1_panel.png")
