@@ -110,8 +110,8 @@ height_frac = AXES_H_PX / H2
 
 fig2 = plt.figure(figsize=(W1 / DPI, H2 / DPI), dpi=DPI)
 ax = fig2.add_axes([left_frac, bottom_frac, width_frac, height_frac])
-ax.plot(t, Gamma_sne, color="pink", lw=2, alpha=1, label=r"$\Gamma_\mathrm{SNe}$")
-ax.plot(t, Gamma_rad, color="green", lw=2, alpha=1, label=r"$\Gamma_\mathrm{rad}$")
+ax.plot(t, Gamma_sne, color="green", lw=2, alpha=1, label=r"$\Gamma_\mathrm{SNe}$")
+ax.plot(t, Gamma_rad, color="pink", lw=2, alpha=1, label=r"$\Gamma_\mathrm{rad}$")
 ax.plot(t, Gamma_sum, color="k", lw=2, ls="-", label=r"$\Gamma_\mathrm{tot}$")
 ax.axhline(1, color="gray", lw=1.2, ls="-", zorder=0)
 ax.axvline(T_DET, color="gray", lw=1.3, ls="--", alpha=0.8)
