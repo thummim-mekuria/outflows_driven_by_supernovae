@@ -221,9 +221,9 @@ We show the evolution of the fiducial run in two complementary ways. Figure \ref
 
 Whether feedback can halt the collapse is set by the ratio of the outward force that feedback exerts on the gas to the inward force of gravity. Per unit stellar mass, this ratio is
 \begin{align}\label{eq:Gamma}
-    \Gamma = \frac{\langle \dot{p}/M_*\rangle_\mathrm{rad} + \langle \dot{p}/M_*\rangle_\mathrm{SNe} + \langle \dot{p}/M_*\rangle_\mathrm{other}}{4\pi G\Sigma_\mathrm{tot}},
+    \Gamma = \frac{\langle \dot{p}/M_*\rangle_\mathrm{rad} + \langle \dot{p}/M_*\rangle_\mathrm{SNe}}{4\pi G\Sigma_\mathrm{tot}},
 \end{align}
-where $\Sigma_\mathrm{tot} = \Sigma_\mathrm{gas} + \Sigma_\mathrm{*}$ is the combined surface density of the gas and stars. The first term in the numerator is the specific momentum injection rates from radiation pressure, the second is the from supernovae, and the third generalizes additional momentum from mechanisms not modelled here, such as radiation pressure from dust-reprocessed infrared photons, Lyman-$\alpha$ resonant scattering and protostellar jets (Section \ref{sec:caveats}). Feedback can halt the collapse when $\Gamma > 1$. Before the first supernovae detonate, the only feedback in our simulations is the radiation pressure of UV photons absorbed by dust, $\langle \dot{p}/M_*\rangle_\mathrm{rad} = L_\mathrm{UV}/(M_* c)$, which gives
+where $\Sigma_\mathrm{tot} = \frac{M}{\pi R^2}$ is the combined surface density of the gas and stars. The first term in the numerator is the specific momentum injection rates from radiation pressure, the second is the from supernovae, and the third generalizes additional momentum from mechanisms not modelled here, such as radiation pressure from dust-reprocessed infrared photons, Lyman-$\alpha$ resonant scattering and protostellar jets (Section \ref{sec:caveats}). Feedback can halt the collapse when $\Gamma > 1$. Before the first supernovae detonate, the only feedback in our simulations is the radiation pressure of UV photons absorbed by dust, $\langle \dot{p}/M_*\rangle_\mathrm{rad} = L_\mathrm{UV}/(M_* c)$, which gives
 \begin{align}\label{eq2:Guv}
     \Gamma_\mathrm{UV} = \frac{L_\mathrm{UV}/M_* }{4\pi c G\Sigma}.
 \end{align}
