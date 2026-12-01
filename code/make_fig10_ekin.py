@@ -69,7 +69,7 @@ ax.plot(r, v_esc, color="gray", lw=2, alpha=0.7, zorder=2)
 xe = xfrac(0.45)
 ax.text(xe, np.sqrt(-2 * phi(xe)) * 0.9, r"$v_{\rm esc}$", color="gray", fontsize=16)
 
-style = dict(HIM=("crimson", "--", 0.3), WIM=("darkorange", "--", 0.3), WNM=("steelblue", "-", 0.3))
+style = dict(HIM=("hotpink", "--", 0.3), WIM=("green", "--", 0.3), WNM=("green", "-", 0.3))
 for ph in ("HIM", "WIM", "WNM"):
     c, ls, a = style[ph]
     med, sig = stats[ph]

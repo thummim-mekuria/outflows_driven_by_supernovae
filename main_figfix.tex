@@ -401,25 +401,19 @@ In the $\mathtt{SNeRHD,f}$ run, LW and PE radiation begin escaping the system im
 
 The effect of supernovae on the escape fraction is most pronounced at the lowest metallicity, where approximately $80\%$ of EUV photons, and $\gtrsim 95\%$ of LW and PE escape the system by t = 20 Myr. At higher metallicities, the increased dust content of the ISM leads to more absorption of photons across all three bands: the $Z=Z_\odot$ run leaks $3\times$ less PE radiation than the fiducial metallicity run, and $7\times$ less EUV radiation. This is primarily because of the enhanced attenuation of PE photons by dust and the absorption of EUV and LW photons by the larger column densities of neutral gas.
 
-Since most of the ionizing photons leave the system once the gas has been cleared, the starburst also affects the gas beyond the galaxy. As these photons propagate into the neutral intergalactic medium (IGM), an ionized bubble forms with a radius of:
-\begin{align}
-    R_\mathrm{ion} = \left(\frac{3Q_*}{4\pi n_z^2 \alpha_B}\right)^{1/3}, \label{eq:bubble_eq}
-\end{align}
-
-where $Q_*$ is the amount of ionizing radiation emitted by the stellar population, and $\alpha_B = 1.6\times10^{-13}\ \mathrm{cm^3\ s^{-1}}$ is the HI case-B recombination rate coefficient at $T = 2\times10^4$ K, the characteristic post-ionization-front temperature of photoheated IGM gas during reionization \citep{2019ApJ...874..154D}, rather than the generic $10^4$ K value. The average hydrogen number density of the IGM at redshift $z$ is
+Since most of the ionizing photons leave the system once the gas has been cleared, the starburst also affects the gas beyond the galaxy. As these photons propagate into the neutral intergalactic medium (IGM), they ionize a bubble around the system. The average hydrogen number density of the IGM at redshift $z$ is
 \begin{align}
     \bar{n}_\mathrm{H}(z) = \frac{X_\mathrm{H} \Omega_b \rho_{c,0} (1+z)^3}{m_\mathrm{H}} = \frac{3 X_\mathrm{H} \Omega_b H_0^2 (1+z)^3}{8\pi G m_\mathrm{H}},
 \end{align}
-where $\rho_{c,0}$ is the critical density today. For a $\Lambda$CDM universe with $\Omega_b = 0.049$ \citep{2020A&A...641A...6P}, $H_0 = 67.4\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$ and $X_\mathrm{H} = 0.76$, we get $n_z = \bar{n}_\mathrm{H}(10) = 2.7\times 10^{-4}\ \mathrm{cm^{-3}}$. 
-% We use $\Omega_b$ rather than $\Omega_m$ here because $n_z$ is the number density of baryonic hydrogen available to be ionized; dark matter does not contribute. 
+where $\rho_{c,0}$ is the critical density today. For a $\Lambda$CDM universe with $\Omega_b = 0.049$ \citep{2020A&A...641A...6P}, $H_0 = 67.4\ \mathrm{km\ s^{-1}\ Mpc^{-1}}$ and $X_\mathrm{H} = 0.76$, we get $n_z = \bar{n}_\mathrm{H}(10) = 2.7\times 10^{-4}\ \mathrm{cm^{-3}}$.
+% We use $\Omega_b$ rather than $\Omega_m$ here because $n_z$ is the number density of baryonic hydrogen available to be ionized; dark matter does not contribute.
 Since $\rho_c(z) \approx \Omega_m \rho_{c,0}(1+z)^3$ at these redshifts, $n_z$ is related to the critical density $\rho_c(z)$ used for the NFW halo below (Section \ref{sec:rainback}) by $n_z \approx (\Omega_b/\Omega_m)(X_\mathrm{H}/m_\mathrm{H})\,\rho_c(z)$, i.e.\ the two differ by the cosmic baryon fraction.
 
-Equation \ref{eq:bubble_eq} assumes the HII region has reached ionization-recombination equilibrium, which requires the elapsed time to be much longer than the recombination time, $t_\mathrm{rec} = 1/(\alpha_B n_z) \approx 730\ \mathrm{Myr}$. This is far longer than the 20 Myr duration of our simulations, so recombinations have not yet had time to balance photon production and the equilibrium formula does not apply. Instead, the ionized volume grows in the photon-counting limit, where the number of hydrogen atoms ionized simply tracks the cumulative number of photons emitted and escaped, with recombinations neglected:
+The recombination time of this gas, $t_\mathrm{rec} = 1/(\alpha_B n_z) \approx 730\ \mathrm{Myr}$, where $\alpha_B = 1.6\times10^{-13}\ \mathrm{cm^3\ s^{-1}}$ is the HI case-B recombination rate coefficient at $T = 2\times10^4$ K, the characteristic post-ionization-front temperature of photoheated IGM gas during reionization \citep{2019ApJ...874..154D}, rather than the generic $10^4$ K value, is far longer than the 20 Myr duration of our simulations. Recombinations have therefore not yet had time to balance photon production, so the ionized volume instead grows in the photon-counting limit, where the number of hydrogen atoms ionized simply tracks the cumulative number of photons emitted and escaped, with recombinations neglected:
 \begin{align}
     R_\mathrm{ion}(t) = \left(\frac{3 N_\gamma(t)}{4\pi n_z}\right)^{1/3}, \qquad N_\gamma(t) = \int_0^t Q_*(t')\,dt'. \label{eq:bubble_pc}
 \end{align}
-This is the early-time ($t \ll t_\mathrm{rec}$) limit of the full non-equilibrium solution of the same recombination-balance equation, $R_\mathrm{ion}(t) = R_S\left[1-e^{-t/t_\mathrm{rec}}\right]^{1/3}$ \citep{2011piim.book.....D}
-% (with $R_S$ the equilibrium radius of Equation \ref{eq:bubble_eq}); at $t/t_\mathrm{rec}\approx0.045$ for our simulations, the two expressions for $R_\mathrm{ion}(t)$ agree to within 1\%, confirming that recombinations are indeed negligible and Equation \ref{eq:bubble_pc} is the appropriate one to use here.
+where $Q_*$ is the amount of ionizing radiation emitted by the stellar population.
 
 The time-dependent rate of ionizing photons escaping the system is
 \begin{align}
@@ -512,7 +506,7 @@ The higher SFE in our simulations in comparison to \cite{2025MNRAS.540.3350A} re
 \begin{figure}%[ht!]
     \centering
     \includegraphics[width=\linewidth]{fig10.png}
-    \caption{Velocity, $v = \sqrt{2(e_\mathrm{init} - \Phi(R))}$, of gas launched from $R_\mathrm{launch} = 1$ kpc as it moves out through the potential of the starburst and its dark matter halo. Black lines show reference trajectories for a range of launch velocities; the grey curve is the escape trajectory ($e_\mathrm{init} = 0$), and the vertical line marks the virial radius. The colored lines show the outflow phases of the fiducial simulation, launched at the median of $\langle v_\mathrm{out}\rangle$ over $6.7-20$ Myr (dashed crimson: HIM; dashed darkorange: WIM; solid steelblue: WNM), and the shaded regions span $\pm 1\sigma$ of the velocity over the same period. Bound gas reaches $R_\mathrm{max}$ where its curve drops to zero.}
+    \caption{Velocity, $v = \sqrt{2(e_\mathrm{init} - \Phi(R))}$, of gas launched from $R_\mathrm{launch} = 1$ kpc as it moves out through the potential of the starburst and its dark matter halo. Black lines show reference trajectories for a range of launch velocities; the grey curve is the escape trajectory ($e_\mathrm{init} = 0$), and the vertical line marks the virial radius. The colored lines show the outflow phases of the fiducial simulation, launched at the median of $\langle v_\mathrm{out}\rangle$ over $6.7-20$ Myr (dashed pink: HIM; dashed green: WIM; solid green: WNM), and the shaded regions span $\pm 1\sigma$ of the velocity over the same period. Bound gas reaches $R_\mathrm{max}$ where its curve drops to zero.}
     \label{fig:etot}
 \end{figure}
 
