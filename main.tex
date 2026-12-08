@@ -11,38 +11,34 @@
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{xfrac}
+\usepackage{xcolor}
 \definecolor{limegreen}{HTML}{32CD32}
 
 \newcommand{\fidsim}{\mathtt{SNeRHD}}
 
 \begin{document}
 \author{Thummim Mekuria}
-\affiliation{Department of Astronomy and Astrophysics \\
+\affiliation{Department of Astronomy and Astrophysics,
 University of California, Santa Cruz CA,95064, USA}
 
-\author{Shyam Menon}
-\affiliation{Department of Physics and Astronomy, Rutgers, The State University of New Jersey,\\
-136 Frelinghuysen Road, Piscataway, NJ 08854, USA}
-\affiliation{Center for Computational Astrophysics, Flatiron Institute, \\
-162 5th Avenue, New York, NY 10010, USA}
+\author{Shyam H.~Menon}
+\affiliation{Center for Computational Astrophysics, Flatiron Institute, 162 5th Avenue, New York, NY 10010, USA}
+\affiliation{Department of Physics and Astronomy, Rutgers University, 136 Frelinghuysen Road, Piscataway, NJ 08854, USA}
 \author{Michael Y. Grudi\'{c}}
-\affiliation{Center for Computational Astrophysics, Flatiron Institute, \\
-162 5th Avenue, New York, NY 10010, USA}
+\affiliation{Center for Computational Astrophysics, Flatiron Institute, 162 5th Avenue, New York, NY 10010, USA}
 \author{Nia Imara}
-\affiliation{Department of Astronomy and Astrophysics \\
+\affiliation{Department of Astronomy and Astrophysics,
 University of California, Santa Cruz CA,95064, USA}
 
 \author{Piyush Sharda}
-\affiliation{Center for Computational Astrophysics, Flatiron Institute, \\
-162 5th Avenue, New York, NY 10010, USA}
+\affiliation{Center for Computational Astrophysics, Flatiron Institute, 162 5th Avenue, New York, NY 10010, USA}
 
 \author{Rachel Somerville} 
-\affiliation{Center for Computational Astrophysics, Flatiron Institute, \\
-162 5th Avenue, New York, NY 10010, USA}
+\affiliation{Center for Computational Astrophysics, Flatiron Institute, 162 5th Avenue, New York, NY 10010, USA}
 
 \title{Outflows from a starburst galaxy at Cosmic Dawn}
 \begin{abstract}
-The overabundance of UV-bright galaxies at Cosmic Dawn---``blue monsters'' --- challenges galaxy evolution models calibrated on the low-redshift universe. Analytical models have proposed efficient bursts of star formation along the removal of gas and dust by stellar feedback, as potential mechanisms for producing these galaxies. We present three-dimensional radiation hydrodynamic simulations of a dense gas cloud embedded in a $10^{11} M_\odot$ halo that investigate the competition between star formation and feedback in realistic high-redshift conditions. All simulation runs reach star formation efficiencies of $\sim 65\%$ within two freefall times (5 Myr). The systems reach a peak star formation rate (SFR) of $ > 50\ M_\odot\ \mathrm{yr^{-1}}$ at $t\sim 3$ Myr. Once the stars begin to go supernova at $t\sim 6$ Myr, $2.5\times 10^9\ M_\odot$ of gas and dust are dispersed in radiatively-inefficient outflows. At the fiducial metallicity of $0.01 Z_\odot$, $30 \%$ of the outflowing gas is in the hot ionized phase, with velocities of $\geq 3v_\mathrm{esc}$. The remaining two-thirds of the gas is in the warm neutral and warm ionized phases, which have velocities of $\sim 0.5v_\mathrm{esc}$. Because the winds clear dust along with the gas, $\gtrsim 80\%$ of the UV photons escape the system unattenuated, leaving behind a system with a rest-frame $M_\mathrm{UV} \approx -25\ \mathrm{mag}$. Therefore a physically-motivated set of initial conditions and feedback prescriptions can produce a UV-bright starburst having properties consistent with those observed at Cosmic Dawn.
+The overabundance of UV-bright galaxies at Cosmic Dawn---``blue monsters'' --- challenges galaxy evolution models calibrated on the low-redshift universe. Proposed mechanisms for producing these galaxies include efficient bursts of star formation and/or the removal of gas and dust by stellar feedback. We present idealized three-dimensional radiation hydrodynamic simulations of global bursts of star formation in a $\sim 10^{11} M_\odot$ halo, quantifying the competition between star formation and feedback and the relative importance of feedback mechanisms in such systems. All simulation runs reach star formation efficiencies of $\sim 65\%$ within two freefall times (5 Myr). The systems reach a peak star formation rate (SFR) of $ > 50\ M_\odot\ \mathrm{yr^{-1}}$ at $t\sim 3$ Myr. Once the stars begin to go supernova at $t\sim 6$ Myr, $2.5\times 10^9\ M_\odot$ of gas and dust are dispersed in radiatively-inefficient outflows. At the fiducial metallicity of $0.01 Z_\odot$, $30 \%$ of the outflowing gas is in the hot ionized phase, with velocities of $\geq 3v_\mathrm{esc}$. The remaining two-thirds of the gas is in the warm neutral and warm ionized phases, which have velocities of $\sim 0.5v_\mathrm{esc}$. Because the winds clear dust along with the gas, $\gtrsim 80\%$ of the UV photons escape the system unattenuated, leaving behind a system with a rest-frame $M_\mathrm{UV} \approx -25\ \mathrm{mag}$. Therefore a physically-motivated set of initial conditions and feedback prescriptions can produce a UV-bright starburst having properties consistent with those observed at Cosmic Dawn.
 \end{abstract}
 
 \section{Introduction}
@@ -66,35 +62,47 @@ The paper is organized as follows: in Section 2 we describe the equations solved
 
 
 \section{Methods}
-\subsection{Equations solved}
-We solve the equations of non-relativistic radiation hydrodynamics coupled to non-equilibrium chemistry. The radiation treatment follows \citet{2023MNRAS.521.5160M}, to which we refer the reader for details, with three differences. First, the isothermal equation of state of that work is replaced by an explicit gas energy equation, with net heating and cooling computed from the chemical network. Second, we evolve three ultraviolet bands rather than a single UV band and a dust-reprocessed IR band. Third, the sink particles inject supernova feedback in addition to radiation.
+\subsection{Numerical setup}
 
-The gas obeys
+We run radiation hydrodynamical (RHD) simulations with the \texttt{FLASH} adaptive mesh refinement code \citep{2000ApJS..131..273F,2008PhST..132a4046D}, using the \texttt{VETTAM} scheme \citep{2022MNRAS.512..401M} for modeling radiative feedback, a multigrid algorithm for solving the Poisson equation for self-gravity \citep{ricker_direct_2008}, and the coupled thermal and chemical evolution of interstellar gas using the recent implementation of \citet{2026arXiv261017577M}. Several features of our numerical setup are similar to that described in \citet{2026ApJ..1011..201M,2025ApJ...987...12M}. We briefly summarize the most relevant aspects of our simulation setup below and refer the reader to the aforementioned papers for a more detailed description.
+
+\subsubsection{Equations solved}
+We solve the coupled equations of non-relativistic radiation hydrodynamics, self-gravity and thermochemistry, given by
 \begin{align}
 & \frac{\partial \rho}{\partial t} + \nabla \cdot (\rho \mathbf{v}) = \dot{\rho}_\mathrm{SNe} - \dot{\rho}_\mathrm{acc} \label{eq:mass}\\
-& \frac{\partial (\rho \mathbf{v})}{\partial t} + \nabla \cdot (\rho \mathbf{vv}) = -\nabla P - \rho \nabla \Phi + \sum_\lambda \mathbf{G}_\lambda \label{eq:momentum}\\
-& \frac{\partial E_\mathrm{g}}{\partial t} + \nabla \cdot \left[(E_\mathrm{g} + P)\mathbf{v}\right] = -\rho \mathbf{v} \cdot \nabla \Phi + \mathbf{v} \cdot \sum_\lambda \mathbf{G}_\lambda \nonumber\\
+& \frac{\partial (\rho \mathbf{v})}{\partial t} + \nabla \cdot (\rho \mathbf{vv}) = -\nabla P - \rho \nabla \Phi + c^2\sum_\lambda \mathbf{G}_\lambda \label{eq:momentum}\\
+& \frac{\partial E_\mathrm{g}}{\partial t} + \nabla \cdot \left[(E_\mathrm{g} + P)\mathbf{v}\right] = -\rho \mathbf{v} \cdot \nabla \Phi + cG^0_{\lambda} \nonumber\\
 & \qquad\qquad + \rho(\Gamma - \Lambda) + \dot{E}_\mathrm{SNe} \label{eq:energy}\\
 & \frac{\partial (\rho X_i)}{\partial t} + \nabla \cdot (\rho X_i \mathbf{v}) = \rho \dot{X}_i \label{eq:species}\\
 & \nabla^2 \Phi = 4\pi G (\rho + \rho_*), \label{eq:poisson}
 \end{align}
-where $\rho$ is the gas mass density, $\mathbf{v}$ the gas velocity, $P$ the thermal pressure, $\Phi$ the gravitational potential, and $\rho_*$ the mass density of the sink particles. $\dot{\rho}_\mathrm{acc}$ is the removal of gas by accretion onto sink particles, and $\dot{\rho}_\mathrm{SNe}$ and $\dot{E}_\mathrm{SNe}$ are the supernova mass and energy source terms defined below. The total gas energy density is $E_\mathrm{g} = \rho e + \rho v^2/2$, where $e$ is the specific internal energy. Equation \ref{eq:energy} is equivalent to evolving $\rho e$ under advection, $P\,\mathrm{d}V$ work, viscous (shock) heating at discontinuities and the source terms on its right-hand side. $\Gamma$ and $\Lambda$ are the specific heating and cooling rates. The radiation force on the gas in each band is $\mathbf{G}_\lambda$ (Equation \ref{eq:G}). \textcolor{limegreen}{(needs to be double-checked) (1) the code evolves total energy as written here, given \texttt{eintSwitch} = $10^{99}$ in flash.par, whose comment says to set it to zero; (2) energy absorbed by dust leaves the gas and only $\mathbf{v}\cdot\mathbf{G}_\lambda$ is added (\texttt{rt\_hydro\_type} = 1, radiative equilibrium); (3) the supernova energy is injected thermally, not kinetically. If kinetic, Equation \ref{eq:momentum} also needs a supernova term.}
-
-The mass fractions $X_i$ of 18 species (e$^-$, H, H$^+$, H$_2$, H$_2^+$, H$_3^+$, He, He$^+$, He$^{2+}$, C, C$^+$, CH, O, O$^+$, OH, CO, CO$_\mathrm{ice}$ and HCO$^+$) are advected with the gas and evolved by a non-equilibrium reaction network solved with KROME \citep{2014MNRAS.439.2386G} \textcolor{limegreen}{(needs to be double-checked) the species list looks like the Gong+17 network}, which also returns $\Gamma$ and $\Lambda$. The network includes the local radiation field in each band, along with a constant background radiation field and cosmic-ray ionization rate. \textcolor{limegreen}{(needs to be double-checked) the list of heating and cooling processes. The run inputs include H$_2$, CO, OH, H$_2$O and collisional-ionization-equilibrium metal cooling tables.}
+where $\rho$ is the gas mass density, $\mathbf{v}$ the gas velocity, $P$ the thermal pressure, $\Phi$ the gravitational potential, and $\rho_*$ the mass density of the sink particles. $\dot{\rho}_\mathrm{acc}$ is the removal of gas by accretion onto sink particles, and $\dot{\rho}_\mathrm{SNe}$ and $\dot{E}_\mathrm{SNe}$ are the supernova mass and energy source terms defined below. The total gas energy density is $E_\mathrm{g} = \rho e + \rho v^2/2$, where $e$ is the specific internal energy, $\Gamma$ and $\Lambda$ are the specific heating and cooling rates. $G^0_{\lambda}$ and $\mathbf{G}_\lambda$ are the gas-radiation coupling terms that retain all terms to leading order in all regimes of radiation hydrodynamics \citep{2022MNRAS.512..401M}, accumulated over the frequency bands considered in this study (see below). The thermochemical state of the gas is modeled by following the evolution of the mass fractions ($X_i$) of the hydrogen, carbon and oxygen chemical species considered in the \citet{2017ApJ...843...38G} network, including the contribution of associated terms in $\Gamma$ and $\Lambda$ -- the numerical details of our implementation and its coupling to radiation are described in \citet{2026arXiv261017577M}.
 
 The system is closed with a multi-species ideal-gas equation of state,
 \begin{align}
 P = (\gamma_\mathrm{eff} - 1)\rho e = \frac{\rho k_\mathrm{B} T}{\mu m_\mathrm{H}},
 \end{align}
-where the mean particle weight $\mu$ and the effective adiabatic index $\gamma_\mathrm{eff}$ follow from the local composition,
+where the mean particle weight $\mu$ and the effective adiabatic index $\gamma_\mathrm{eff}$ follow from the local chemical composition,
 \begin{align}
 \frac{1}{\mu} = \sum_i \frac{X_i}{A_i}, \qquad \frac{1}{\gamma_\mathrm{eff} - 1} = \mu \sum_i \frac{X_i}{A_i (\gamma_i - 1)}.
 \end{align}
-Here $A_i$ is the atomic mass of species $i$, with $\gamma_i = 5/3$ for atomic and ionic species and $\gamma_i = 1.4$ for molecular species. The sound speed is then $c_s^2 = \gamma_\mathrm{eff} P / \rho$, so that unlike in an isothermal treatment, it varies with the local thermal and chemical state of the gas.
+Here $A_i$ is the atomic mass of species $i$, with $\gamma_i$ the adiabatic index of the species considering its degrees of freedom.
 
-The radiation field is evolved in three bands, $\lambda \in$ (EUV, LW, PE), corresponding to the extreme ultraviolet ($h\nu > 13.6$ eV), Lyman-Werner ($11.2 < h\nu < 13.6$ eV) and photoelectric ($6 < h\nu < 11.2$ eV) ranges. We use the mixed-frame moment equations of \citet{2023MNRAS.521.5160M} and \citet{2022MNRAS.512..401M}, retaining terms of leading order in all limiting regimes of radiation hydrodynamics:
+\subsubsection{Star formation}
+
+We use sink particles to follow the evolution of dense gas at unresolved scales using the numerical implementation of \citet{2010ApJ...713..269F}. Specifically, sinks form in a computational cell where the local Jeans length is no longer resolved, the gas is gravitationally bound and collapsing over a zone of radius 2.5 times the minimum cell resolution. Sinks can also continue to accrete gas from cells over this radius, if computational cells continue to satisfy the conditions described. Our mass resolution implies that sink particles represent star clusters, where we assume that all mass converted into -- and accreting onto -- sinks instantly gets converted to stars with a 100\% efficiency. Gravitational interactions of sink particles with gas and other sinks are included, with a second-order leapfrog integrator used for sink particle dynamics. The stellar population's momentum and energy injection over time to the feedback mechanisms considered in this work are obtained with \texttt{Starburst99} -- we use instantaneous burst models at various metallicities and pre-tabulate, as a function of the age of the cluster, the specific radiative luminosities for considered radiation bands and the specific rate of Type-II supernovae. \textcolor{red}{Mention how the age of the stellar population is measured}.
+
+
+
+% \textcolor{limegreen}{(needs to be double-checked) (1) the code evolves total energy as written here, given \texttt{eintSwitch} = $10^{99}$ in flash.par, whose comment says to set it to zero; (2) energy absorbed by dust leaves the gas and only $\mathbf{v}\cdot\mathbf{G}_\lambda$ is added (\texttt{rt\_hydro\_type} = 1, radiative equilibrium); (3) the supernova energy is injected thermally, not kinetically. If kinetic, Equation \ref{eq:momentum} also needs a supernova term.}
+
+% The mass fractions $X_i$ of 18 species (e$^-$, H, H$^+$, H$_2$, H$_2^+$, H$_3^+$, He, He$^+$, He$^{2+}$, C, C$^+$, CH, O, O$^+$, OH, CO, CO$_\mathrm{ice}$ and HCO$^+$) are advected with the gas and evolved with a non-equilibrium reaction network solved with KROME \citep{2014MNRAS.439.2386G} \textcolor{limegreen}{(needs to be double-checked) the species list looks like the Gong+17 network}, which also returns $\Gamma$ and $\Lambda$. The network includes the local radiation field in each band, along with a constant background radiation field and cosmic-ray ionization rate. \textcolor{limegreen}{(needs to be double-checked) the list of heating and cooling processes. The run inputs include H$_2$, CO, OH, H$_2$O and collisional-ionization-equilibrium metal cooling tables.}
+
+\subsubsection{Radiative feedback}
+
+We use the \texttt{VETTAM} radiation hydrodynamics scheme \citep{2022MNRAS.512..401M} to model the radiation field in three frequency bands, $\lambda \in$ (EUV, LW, PE), corresponding to the extreme ultraviolet ($h\nu > 13.6$ eV), Lyman-Werner ($11.2 < h\nu < 13.6$ eV) and photoelectric ($6 < h\nu < 11.2$ eV) ranges. For each band, we solve the mixed-frame moment equations of radiation hydrodynamics given by
 \begin{align}
-& \frac{\partial E_{r,\lambda}}{\partial t} + \nabla \cdot \mathbf{F}_\lambda = j_{*,\lambda} - cG^0_{v,\lambda} \\
+& \frac{\partial E_{r,\lambda}}{\partial t} + \nabla \cdot \mathbf{F}_\lambda = j_{*,\lambda} - cG^0_{\lambda} \\
 & \frac{\partial \mathbf{F}_\lambda}{\partial t} + \nabla \cdot (c^2 \mathbf{P}_{r,\lambda}) = -c^2 \mathbf{G}_\lambda,
 \end{align}
 where
@@ -106,45 +114,57 @@ and
 \begin{align}\label{eq:G}
 \mathbf{G}_\lambda = \rho \kappa_{\mathrm{R},\lambda} \frac{\mathbf{F}_\lambda}{c} - \rho \kappa_{\mathrm{R},\lambda} E_{r,\lambda} \frac{\mathbf{v}}{c} - \rho \kappa_{\mathrm{R},\lambda} \frac{\mathbf{v}}{c} \cdot \mathbf{P}_{r,\lambda}.
 \end{align}
-Here $E_{r,\lambda}$, $\mathbf{F}_\lambda$ and $\mathbf{P}_{r,\lambda}$ are the lab-frame radiation energy density, flux and pressure tensor, $\kappa_{\mathrm{P},\lambda}$ and $\kappa_{\mathrm{R},\lambda}$ are the Planck and Rosseland mean opacities, and $j_{*,\lambda}$ is the emission from the sink particles. Since dust does not re-emit at these energies, there is no diffuse emission term in any of the three bands, and photons absorbed in a band are removed from the radiation field. Unlike \citet{2023MNRAS.521.5160M}, we do not evolve an infrared band, so radiation pressure from dust-reprocessed infrared photons is not included (see Section \ref{sec:ir_caveat}). The dust opacities are fixed in each band, at $\kappa_\mathrm{d} = 1250$, $900$ and $514\ \mathrm{cm^2\ g^{-1}}$ for EUV, LW and PE respectively, and scale linearly with metallicity. The EUV band also includes absorption by H and H$_2$, with cross-sections $\sigma_\mathrm{H} = 3.1\times10^{-18}\ \mathrm{cm^2}$ and $\sigma_\mathrm{H_2} = 4.6\times10^{-18}\ \mathrm{cm^2}$.
+Here $E_{r,\lambda}$, $\mathbf{F}_\lambda$ and $\mathbf{P}_{r,\lambda}$ are the lab-frame radiation energy density, flux and pressure tensor, $\kappa_{\mathrm{P},\lambda}$ and $\kappa_{\mathrm{R},\lambda}$ are the Planck and Rosseland mean opacities, and $j_{*,\lambda}$ is the emission from sink particles which we consider as a point source smoothed by convolving with a Gaussian for numerical stability. Since dust does not re-emit at these energies and we assume purely case-B recombination for ionizing radiation, there is no diffuse continuum emission term in any of the three bands. Unlike \citet{2023MNRAS.521.5160M}, we do not evolve an infrared band, so radiation pressure from dust-reprocessed infrared photons is not included (see Section \ref{sec:ir_caveat}). The dust opacities are fixed in each band, at $\kappa_{\rm P} = \kappa_{\rm R} = 1250$, $900$ and $514\ \mathrm{cm^2\ g^{-1}}$ for EUV, LW and PE respectively, following the \citet{Weingartner_2001} dust model, which we scale linearly with the gas metallicity assumed in our simulations. The EUV band also includes absorption by H and H$_2$, with cross-sections $\sigma_\mathrm{H} = 3.1\times10^{-18}\ \mathrm{cm^2}$ and $\sigma_\mathrm{H_2} = 4.6\times10^{-18}\ \mathrm{cm^2}$.
 
-We close the moment equations with a variable Eddington tensor,
+\texttt{VETTAM} uses a variable Eddington tensor to close the radiation moment equations of the form,
 \begin{align}
 \mathbf{P}_{r,\lambda} = \mathbf{T}_\lambda E_{r,\lambda},
 \end{align}
-where $\mathbf{T}_\lambda$ is computed from angular quadratures of the specific intensity $I_{r,\lambda}(\mathbf{\hat{n}}_k)$,
-\begin{align}
-&E_{r,\lambda} = \int d\Omega\, I_{r,\lambda}(\mathbf{\hat{n}}_k) / c \\
-&\mathbf{P}_{r,\lambda} = \int d\Omega\, \mathbf{\hat{n}}_k \mathbf{\hat{n}}_k I_{r,\lambda}(\mathbf{\hat{n}}_k) / c,
-\end{align}
-and $I_{r,\lambda}$ follows from the formal solution of the time-independent transfer equation,
-\begin{align}
-\frac{\partial I_{r,\lambda}}{\partial s} = \frac{j_{*,\lambda}}{4\pi} - \rho \kappa_{\mathrm{R},\lambda} I_{r,\lambda}.
-\end{align}
+where $\mathbf{T}_\lambda$ is computed from angular quadratures of the specific intensity $I_{r,\lambda}(\mathbf{\hat{n}}_k)$ obtained with a hybrid characteristics ray-trace solution to the time-independent radiative transfer equation. 
+% \begin{align}
+% &E_{r,\lambda} = \int d\Omega\, I_{r,\lambda}(\mathbf{\hat{n}}_k) / c \\
+% &\mathbf{P}_{r,\lambda} = \int d\Omega\, \mathbf{\hat{n}}_k \mathbf{\hat{n}}_k I_{r,\lambda}(\mathbf{\hat{n}}_k) / c,
+% \end{align}
+% and $I_{r,\lambda}$ follows from the formal solution of the time-independent transfer equation,
+% \begin{align}
+% \frac{\partial I_{r,\lambda}}{\partial s} = \frac{j_{*,\lambda}}{4\pi} - \rho \kappa_{\mathrm{R},\lambda} I_{r,\lambda}.
+% \end{align}
 
-Sink particles represent unresolved stellar populations that emit radiation and detonate supernovae according to their mass and age. Each sink emits as a Gaussian source,
-\begin{align}
-j_{*,\lambda}(r) = \frac{L_{*,\lambda}}{(2\pi\sigma_*^2)^{3/2}} \exp\left(-\frac{r^2}{2\sigma_*^2}\right),
-\end{align}
-where $r$ is the distance from the sink, $\sigma_* = 4\Delta x$, $\Delta x$ is the cell size, and $L_{*,\lambda} = \Psi_\lambda(t_\mathrm{age}) M_*$. The light-to-mass ratios $\Psi_\lambda$ evolve with the age of the population following Starburst99 \citep{1999ApJS..123....3L} \textcolor{limegreen}{(needs to be double-checked) the IMF and tabulation metallicity}. For a newly formed sink, $\Psi_\lambda \approx 500$, $110$ and $280\ L_\odot\ M_\odot^{-1}$ for EUV, LW and PE. $\Psi_\mathrm{EUV}$ remains constant for about 3 Myr and then declines, while $\Psi_\mathrm{LW}$ and $\Psi_\mathrm{PE}$ rise by a factor of about 2 over the same period before declining.
+% We use sink particles to follow unresolved dense gas represent unresolved stellar populations that emit radiation and detonate supernovae according to their mass and age. Each sink emits as a Gaussian source,
+% \begin{align}
+% j_{*,\lambda}(r) = \frac{L_{*,\lambda}}{(2\pi\sigma_*^2)^{3/2}} \exp\left(-\frac{r^2}{2\sigma_*^2}\right),
+% \end{align}
+% where $r$ is the distance from the sink, $\sigma_* = 4\Delta x$, $\Delta x$ is the cell size, and $L_{*,\lambda} = \Psi_\lambda(t_\mathrm{age}) M_*$. The light-to-mass ratios $\Psi_\lambda$ evolve with the age of the population following Starburst99 \citep{1999ApJS..123....3L} \textcolor{limegreen}{(needs to be double-checked) the IMF and tabulation metallicity}. For a newly formed sink, $\Psi_\lambda \approx 500$, $110$ and $280\ L_\odot\ M_\odot^{-1}$ for EUV, LW and PE. $\Psi_\mathrm{EUV}$ remains constant for about 3 Myr and then declines, while $\Psi_\mathrm{LW}$ and $\Psi_\mathrm{PE}$ rise by a factor of about 2 over the same period before declining.
 
-Supernovae begin at a sink age of $3.7$ Myr, at a rate $\dot{N}_\mathrm{SNe} = \dot{n}_\mathrm{SNe}(t_\mathrm{age}) M_*$, with a specific rate $\dot{n}_\mathrm{SNe} \approx (3-5)\times10^{-4}\ M_\odot^{-1}\ \mathrm{Myr^{-1}}$ over the ages reached in our simulations. Each supernova injects $10^{51}$ erg of energy within a radius of $4\Delta x$ of the sink, along with $\sim 10\ M_\odot$ of ejecta, which is removed from the sink, giving the $\dot{E}_\mathrm{SNe}$ and $\dot{\rho}_\mathrm{SNe}$ terms in Equations \ref{eq:mass} and \ref{eq:energy}.
+\subsubsection{Supernova feedback}
 
+We use the specific rate of supernovae tabulated with \texttt{Starburst99} to inject the corresponding mass, momentum and energy to the gas. We use the widely adopted numerical approach outlined in \citet{2015ApJ...802...99K}, choosing to inject energy or the terminal momentum depending on whether the Sedov-Taylor phase of the supernova remnant is resolved. In practice this choice is made based on whether the mass within the remnant radius -- fixed to be a value of $4\Delta x_{\rm min}$ -- is lower than the shell formation radius given by 
+\begin{equation}
+M_{\rm sf} = 1679\,M_{\odot} \left(\frac{n_{\rm H}}{{\rm cm^{-3}}}\right)^{-0.26} \left(\frac{N_{\rm SNe}E_{\rm SN}}{10^{51}\,{\rm erg}}\right)^{0.87},
+\end{equation}
+where $n_{\rm H}$ is the average gas density within the remnant radius and $E_{\rm SN} = 10^{51} \, \rm erg$ is the energy deposited per supernova event. If this mass is resolved, we inject the ejecta mass (10$M_{\sun}$) and (thermal) energy uniformly within the remnant. On the other hand, if the mass is unresolved we inject the terminal momentum given by \citep{2015ApJ...802...99K}
+\begin{equation}
+    p_{\rm t} = 2.8\times10^{5}\,N_{\rm SNe}\,(n_{\rm H}/{\rm cm^{-3}})^{-0.17}\,M_{\odot}\,{\rm km\,s^{-1}},
+\end{equation}
+in the rest frame of the sink particle. We also impose a radial velocity profile $v_r \propto r^2$, normalized so that $\sum_i m_i v_{r,i} = p_{\rm t}$ over the cells within $R_{\rm SNR}$, and update the total energy of each cell to account for the added kinetic energy.
 
-\subsection{Numerical Tools}
-we solve the above equations using $\mathtt{FLASH}$ \citep{2000ApJS..131..273F,2008PhST..132a4046D}\\
-$\mathtt{VETTAM}$\cite{2022MNRAS.512..401M}
+% \subsection{Numerical Tools}
+% we solve the above equations using $\mathtt{FLASH}$ \citep{2000ApJS..131..273F,2008PhST..132a4046D}\\
+% $\mathtt{VETTAM}$\cite{2022MNRAS.512..401M}
 
-We make the following choices in solving these equations numerically:
-\begin{itemize}
-    \item subgrid star formation prescription: starburst99
-    \item  The number of supernovae at each timestep is calculated as 
-$ N_\mathrm{SNe} = \dot{n}_\mathrm{SNe} M_* \Delta t$, where $\dot{n}_\mathrm{SNe}$ is the specific supernova rate, $M_*$ is the sink-particle mass, and $\Delta t = 0.1\ \mathrm{Myr}$ is the timestep. 
-    \item The number of supernovae, the radiation field, and the timing of the first supernova all depend on the IMF, stellar evolution models, and stellar multiplicity, each of which carries well-known uncertainties.
-    \item When supernovae detonate, each one injects $10^{51}$ erg of thermal energy and $\sim 10\ M_\odot$ of ejecta mass into the ISM; momentum is not injected directly but builds up dynamically as the remnant sweeps up the surrounding gas.
-    \end{itemize}
+% We make the following choices in solving these equations numerically:
+% \begin{itemize}
+%     \item subgrid star formation prescription: starburst99
+%     \item  The number of supernovae at each timestep is calculated as 
+% $ N_\mathrm{SNe} = \dot{n}_\mathrm{SNe} M_* \Delta t$, where $\dot{n}_\mathrm{SNe}$ is the specific supernova rate, $M_*$ is the sink-particle mass, and $\Delta t = 0.1\ \mathrm{Myr}$ is the timestep. 
+%     \item The number of supernovae, the radiation field, and the timing of the first supernova all depend on the IMF, stellar evolution models, and stellar multiplicity, each of which carries well-known uncertainties.
+%     \item When supernovae detonate, each one injects $10^{51}$ erg of thermal energy and $\sim 10\ M_\odot$ of ejecta mass into the ISM; momentum is not injected directly but builds up dynamically as the remnant sweeps up the surrounding gas.
+%     \end{itemize}
 
 \subsection{Initial conditions + parameters}
+\textcolor{red}{Shyam: I will fill this up over the week.}
+
+
 \textcolor{limegreen}{(needs to be double-checked) which parameters were chosen independently (and from which literature) and which were derived; how the 700 pc radius and $M_\mathrm{g}$ were set.}
 \begin{itemize}
     \item $M_\mathrm{halo} = 10^{11} M_\odot$, $z=10$. At this redshift, the baryon fraction is \textcolor{limegreen}{$f_b = ?$}, which gives an initial gas mass of $1.7\times10^{10}\ M_\odot$ (Section 1)
@@ -174,8 +194,8 @@ $ N_\mathrm{SNe} = \dot{n}_\mathrm{SNe} M_* \Delta t$, where $\dot{n}_\mathrm{SN
 
 
 \subsection{Simulation suite}
-Table \ref{tab:tab1} summarizes the simulations analyzed in this work. The runs are differentiated based on the feedback physics and metallicity. At the fiducial metallicity ($0.01Z_\odot$), we run four physics cases--no feedback ($\mathtt{HD}$), radiation only ($\mathtt{RHDOnly}$), supernovae only ($\mathtt{SNeOnly}$) and both radiation and supernovae ($\mathtt{SNeRHD,f}$). We also model the full physics runs at two higher metallicities: $\mathtt{SNeRHD,0.1Z_\odot}$ and $\mathtt{SNeRHD,Z_\odot}$. The lower metallicity runs are performed at two resolutions, $N = 128$ and $N = 256$, to test convergence. 
-Joint analysis of this suite of simulations enables us to isolate the individual contributions of radiation and supernova feedback to the dynamics of the gas, and examine how the metal and dust content determine its thermal evolution.\\
+Table \ref{tab:tab1} summarizes the simulations analyzed in this work. The runs are differentiated based on the feedback physics considered and the spatially and temporally fixed gas metallicity assumed. At the fiducial metallicity ($0.01Z_\odot$), we run four physics cases--no feedback ($\mathtt{HD}$), radiation only ($\mathtt{RHDOnly}$), supernovae only ($\mathtt{SNeOnly}$) and both radiation and supernovae ($\mathtt{SNeRHD,f}$). We also model the full physics runs at two higher metallicities: $\mathtt{SNeRHD,0.1Z_\odot}$ and $\mathtt{SNeRHD,Z_\odot}$. The lower metallicity runs are performed at two resolutions, $N = 128$ and $N = 256$, to test convergence. 
+Joint analysis of this suite of simulations enables us to isolate the individual contributions of radiation and supernova feedback to the dynamics of the gas, and examine how the metal and dust content determine its thermal evolution.
 
 \begin{table*}
     \centering
@@ -187,8 +207,8 @@ Joint analysis of this suite of simulations enables us to isolate the individual
      \hline 
      \hline
      $\mathtt{HD}$ &  -&   -&$10^{-2}$& $128^3$, $256^3$\\
-     $\mathtt{RHDOnly}$ &  $\checkmark$&   -&$10^{-2}$& $128^3$, $256^3$\\
-     $\mathtt{SNeOnly}$ &  -&   $\checkmark$&$10^{-2}$& $128^3$, $256^3$\\
+     $\mathtt{RHD}$ &  $\checkmark$&   -&$10^{-2}$& $128^3$, $256^3$\\
+     $\mathtt{SNe}$ &  -&   $\checkmark$&$10^{-2}$& $128^3$, $256^3$\\
      $\mathtt{SNeRHD,f}$&  $\checkmark$&   $\checkmark$&$10^{-2}$& $128^3$, $256^3$\\
  $\mathtt{SNeRHD,0.1Z}_\odot$& $\checkmark$& $\checkmark$&  $10^{-1}$&$128^3$\\
  $\mathtt{SNeRHD,Z}_\odot$& $\checkmark$& $\checkmark$& 1&$128^3$\\
@@ -199,21 +219,41 @@ Joint analysis of this suite of simulations enables us to isolate the individual
 \end{table*}
 
 \section{Results}
-We begin with a general overview of the fiducial run (3.1), then discuss the comparative effects of radiation and supernova feedback physics on setting the star formation efficiency (3.2). We examine the bulk kinematics (3.3) and thermodynamical phase structure (3.4) of the feedback-driven outflows. We examine how the metallicity of the gas affects the phase structure of the outflows (3.5), and photon escape fractions (3.6).
+{\color{red}
+
+I have some reordering and trimming suggestions which we can also talk about when we meet:
+\begin{itemize}
+    \item Here is what I am suggesting for figures (consistent with the section ordering below): Figure 1: as is, Figure 2: as is, Figure 3: Feedback physics comparison (\textit{current} Fig 4), Figure 4: metallicity differences (\textit{current} Fig 6), Figure 5: Bulk outflow properties (\textit{current} Fig. 3), Figure 6: Outflow summary statistics compared (\textit{current} Fig. 7), Figure 7: Escape fractions (\textit{current} Fig. 8) and similarly move up Fig. 9 and Fig. 10 appropriately to 8 and 9 respectively.
+    \item Here is my suggestion for splitting sections and the figures each section would talk about (the figure numbers as suggested above). Section 3.1.: description of fiducial simulation, temporal phases, SFE/Eddington ratio and general time evolution of the phase structure. Most of the quantity definitions are made here. (Figures 1 and 2). Section 3.1.1: Talk about differences with feedback physics, including in the phase structure and dynamics(\textit{new} Figures 1 and 3). Section 3.1.2: Differences with metallicity (i.e. \textit{new} Figure 4).
+    Section 3.2:
+3.2.1: Bulk properties of outflows (\textit{new } Fig 5)
+3.2.2: Phase decomposition of outflows for all metallicities  — i.e. \textit{new} Fig 6. Make sure to move all definitions in Section 3.4 and elsewhere to this section including the definitions that came with Figure 5 (since we are moving it to Appendix; see below)
+Section 3.3: Attenuation and ionizing photon escape (i.e. about \textit{new} Fig. 7). The other two figures can go in the discussion sections as is currently.
+    \item I am of the opinion that we should remove the current Figure 5 from here to the Appendix. I dont think this gives us much more information than the takeaway that radiation does not drive global outflows. The other takeaway is that the radiation introduces the WIM, which we can say in words as you do below without including an additional figure dedicated to that point. Some of the text surrounding this figure will be useful for introducing Figure 7.
+    \item I’d suggest calling EUV instead Lyman Continuum (LyC) and referring it to as the LyC band in all instances of EUV.
+
+   
+\end{itemize}
+
+
+}
+
+We begin with a general overview of the fiducial run (\ref{sec:3.1}), then discuss the comparative effects of radiation and supernova feedback physics on setting the star formation efficiency (3.2). We examine the bulk kinematics (3.3) and thermodynamical phase structure (3.4) of the feedback-driven outflows. We examine how the metallicity of the gas affects the phase structure of the outflows (3.5), and photon escape fractions (3.6).
 
 \subsection{General evolution}
+\label{sec:3.1}
 % \textcolor{red}{the velocity vectors need to be less numerous / more visible - decrease the frequency and increase size for the quivers.put back the x/y ticks (1.kpc etc).for all the figures: make fontsize bigger -- make comparable to the  in overleaf}
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=\linewidth]{fig1.png}
-    \caption{\textit{Top:} the feedback-to-gravity ratio $\Gamma$ (Equation \ref{eq:Gamma}) for the fiducial run, decomposed into its radiation ($\Gamma_\mathrm{rad}$) and supernova ($\Gamma_\mathrm{SNe}$) components, along with their sum $\Gamma_\mathrm{tot}$. The secondary top axis gives time in units of the freefall time, $t_\mathrm{ff} = 2.5$ Myr. \textit{Bottom:} stellar mass formed (left axis) and star formation efficiency (right axis) of the simulations presented in this work (Table 2). The color of each line indicates the feedback physics included, while the linestyle encodes the metallicity of the gas. In both panels, the left vertical dashed line, $t_\mathrm{det}$, indicates the detonation of the first supernova at t = 6.3 Myr, and the right vertical dashed line, $t_\mathrm{quench}$, marks the time at which $\Gamma_\mathrm{tot}$ crosses unity, $t = 6.9$ Myr. The horizontal dashed line in the bottom panel shows the peak SFE achieved by the fiducial run $\mathtt{SNeRHD,f}$.}
+    \caption{\textit{Top:} The Eddington ratio $\Gamma$ (Equation \ref{eq:Gamma}) for the fiducial run, separated into its radiation ($\Gamma_\mathrm{rad}$) and supernova ($\Gamma_\mathrm{SNe}$) components. The secondary top axis gives time in units of the freefall time, $t_\mathrm{ff} = 2.5$ Myr. \textit{Bottom:} The cumulative stellar mass formed (left axis) and integratetd star formation efficiency (right axis) of the simulations presented in this work (Table 2). The color of each line indicates the feedback physics included, while the linestyle encodes the metallicity of the gas. In both panels, the left vertical dashed line, $t_\mathrm{det}$, indicates the detonation of the first supernova at t = 6.3 Myr, and the right vertical dashed line, $t_\mathrm{quench}$, marks the time at which $\Gamma_\mathrm{tot}$ crosses unity, $t = 6.9$ Myr. The horizontal dashed line in the bottom panel shows the peak SFE achieved by the fiducial run $\mathtt{SNeRHD,f}$.}
     \label{fig:mstar_runs}
 \end{figure}
 
 \begin{figure*}[ht!]
     \centering
     \includegraphics[width=\linewidth]{fig2.png}
-    \caption{Snapshots of the fiducial simulation at t = 5, 10, 15, and 20 Myr. Top row: projected gas surface density, with the mass-weighted gas velocity shown as arrows (the key in each panel gives that panel's scale) and star clusters marked as cyan stars. Bottom row: the phase of the ISM in density--temperature space, colored by the mass-weighted H$^+$ mass fraction. The horizontal dashed lines indicate the demarcation between the cold, warm, and hot phases.}
+    \caption{Snapshots of the fiducial simulation ($\mathtt{SNeRHD,f}$) at t = 5, 10, 15, and 20 Myr. Top row: projected gas surface density, with the mass-weighted gas velocity shown as arrows (the key in each panel indicates the corresponding velocity scale) and star clusters marked as cyan stars. Bottom row: the density-temperature phase diagram of the ISM in each snapshot, colored by the mass fraction of ionized hydrogen (H$^+$). The horizontal dashed lines indicate the demarcation between the cold, warm, and hot phases we adopt in this study.}
     \label{fig:mstar_evolution}
 \end{figure*}
 
@@ -234,7 +274,7 @@ Given the initial conditions of the cloud, the gas freefall time is $t_\mathrm{f
 
 \textit{Gravitational collapse ($t < t_\mathrm{det} = 6.3$ Myr):} The first star clusters form within the first 1 Myr. Because the gas surface density exceeds $\Sigma_\mathrm{crit}$, $\Gamma_\mathrm{UV} < 1$ (Figure \ref{fig:mstar_runs}, top panel) and star formation proceeds essentially unimpeded: by $5\ \mathrm{Myr}$, $1.1\times10^{10}\ M_\odot$ of star clusters ($64\%$ of the initial gas mass) have already formed, primarily in the center of the domain. The gas, meanwhile, is dominated by gravitational contraction, aided by supersonic shocks that compress it into dense filaments. At 5 Myr it is undergoing global radial infall, and the filaments funnel gas into the center of the domain, fueling continued star formation.
 
-\textit{Supernova onset ($t_\mathrm{det} < t \lesssim 10$ Myr).} Once the first supernovae detonate, star formation stops, and the stellar mass plateaus at $\epsilon_* \approx 0.76$ (Figure \ref{fig:mstar_runs}). For the gas, feedback now dominates over gravity: $\Gamma_\mathrm{tot}$ crosses unity at $t_\mathrm{quench} \approx 6.9$ Myr, shortly after $t_\mathrm{det}$ (Figure \ref{fig:mstar_runs}, top panel), and by 10 Myr, its large-scale velocity is radially outward.
+\textit{Supernova onset ($t_\mathrm{det} < t \lesssim 10$ Myr).} Once the first supernovae detonate the corresponding momentum/energy locally reverse flows and quench star formation, and the stellar mass plateaus at $\epsilon_* \approx 0.76$ (Figure \ref{fig:mstar_runs}). For the gas, feedback now dominates over gravity: $\Gamma_\mathrm{tot}$ crosses unity at $t_\mathrm{quench} \approx 6.9$ Myr, shortly after $t_\mathrm{det}$ (Figure \ref{fig:mstar_runs}, top panel), and by 10 Myr, its large-scale velocity is radially outward.
 
 \textit{Dispersal ($10-20$ Myr):} No new stars form, and the star clusters remain as a tightly bound system. The feedback-driven winds remove $\sim 1.5\times 10^9\ M_\odot$ of gas between 10 and 15 Myr, leaving behind diffuse tendrils in place of dense filaments. An additional $4\times 10^8\ M_\odot$ of gas is lost between $15-20$ Myr, and the remaining gas is at the periphery and moving outward. By $t= 20$ Myr, there is $2\times 10^8\ M_\odot$ ($1\%$ of $M_\mathrm{g,0}$) left in the simulation box, around an unobscured set of star clusters.
 
@@ -249,13 +289,15 @@ In the following section, we discuss the relative contributions of radiation and
     \label{fig:outflow_rates}
 \end{figure*}
 
-Once the first supernovae detonate at $t_\mathrm{det}$, gas is driven out of the cloud. To quantify this, we measure the flux of mass, momentum and energy through a closed surface around the starburst, beginning with the mass. The mass flux of gas through a surface in the simulation box is given by: 
+At times beyond $t_\mathrm{det}$, clustered supernovae feedback drives gas in an outflow. To quantify the properties of the outflows, we measure the mass, momentum and energy fluxes through a closed spherical surface at $r = 1$ kpc around the center of mass of the stellar distribution. The mass flux of gas through a surface in the simulation box is given by: 
 \begin{align}
     \dot{M}_\mathrm{out} = \int_{\partial S} \rho \ (v \cdot \hat{n})\ dA
 \end{align}
-where $\rho$ is the mass density of gas in each cell, $v$ is its velocity, and $\hat{n}$ is the unit vector outward normal to the surface $S$. The integral is evaluated over a spherical surface at $r = 1$ kpc, matching the surface used throughout the rest of the paper (e.g.\ Figures \ref{fig:phase_diagram} and \ref{fig:outflow_phases}), similar to \cite{2023MNRAS.521.5160M}. 
+where $\rho$ is the mass density of gas in each cell, $v$ is its velocity, and $\hat{n}$ is the unit vector outward normal to the surface $S$. 
 
-Figure \ref{fig:outflow_rates} shows the temporal evolution of $\dot{M}_\mathrm{out}$ through a surface at $r = 1\ \mathrm{kpc}$ in the fiducial run. An initial peak in $\dot{M}_\mathrm{out}$ occurs at $t \sim 2$ Myr from turbulent velocity fluctuations in the gas, which are subsequently damped as gravity begins to dominate and accretes gas back toward the center of the simulation. A second, more prominent spike of $\dot{M}_\mathrm{out}$ occurs at $t \sim 6$ Myr, shortly after the first supernovae detonate.
+% The integral is evaluated over a spherical surface at , matching the surface used throughout the rest of the paper (e.g.\ Figures \ref{fig:phase_diagram} and \ref{fig:outflow_phases}), similar to \cite{2023MNRAS.521.5160M}. 
+
+Figure \ref{fig:outflow_rates} shows the temporal evolution of $\dot{M}_\mathrm{out}$ through our defined in the fiducial run. An initial peak in $\dot{M}_\mathrm{out}$ occurs at $t \sim 2$ Myr from turbulent velocity fluctuations in the gas, which are subsequently damped as gravity begins to dominate and accretes gas back toward the center of the simulation. A second, more prominent spike of $\dot{M}_\mathrm{out}$ occurs at $t \sim 6$ Myr, shortly after the first supernovae detonate.
 
 Due to the continuous deposition of momentum by the supernovae, a steady outflow rate of $\langle \dot{M}_\mathrm{out} \rangle \sim 3\times 10^8 M_\odot \ \mathrm{Myr^{-1}}$ is maintained for about 5 Myr. After $t = 13$ Myr, $\dot{M}_\mathrm{out}$ begins to decline, as there is progressively less gas left in the domain interior to $r = 1\ \mathrm{kpc}$ (Figure \ref{fig:mstar_evolution}). 
 % \textcolor{red}{compare to \citep{2026ApJ..1000..158C}}
@@ -266,15 +308,15 @@ The mass-averaged radial outflow velocity is given by:
 \end{align}
 where $\mathcal{H}$ denotes the Heaviside step function applied to $v \cdot \hat{n}$ to filter for gas with a net outward velocity. 
 
-During the initial gravitational collapse phase, the gas has velocities well below the $v_\mathrm{esc}$ of the system. Once the supernovae detonate, this changes nearly instantaneously, with the gas accelerated to $\langle v \rangle _\mathrm{out} \sim 1000\ \mathrm{km\ s^{-1}}$ at $t \sim 7$ Myr. As the amount of gas left in the simulation decreases with time, the supernovae impart a larger specific momentum to the gas. By t = 20 Myr, the outflows have $\langle v \rangle _\mathrm{out} \gtrsim 1500\ \mathrm{km\ s^{-1}}$, more than twice the escape velocity of the system.
+During the initial gravitational collapse phase, the gas has velocities well below the $v_\mathrm{esc}$ of the system. Once the supernovae detonate, this changes nearly instantaneously, with the gas accelerated to $\langle v \rangle _\mathrm{out} \sim 1000\ \mathrm{km\ s^{-1}}$ at $t \sim 7$ Myr. As the amount of gas left in the simulation decreases with time, the supernovae impart a larger specific momentum to the gas. By t = 20 Myr, the outflows have $\langle v \rangle _\mathrm{out} \gtrsim 1500\ \mathrm{km\ s^{-1}}$, more than twice the escape velocity of the baryonic mass reservoir in the system, shown with the gray horizontal line in Figure~\ref{fig:outflow_rates}.
 
-Figure \ref{fig:outflow_rates} also shows the momentum and energy rates of the outflows, which we calculate as:
+Figure \ref{fig:outflow_rates} also shows the radial momentum and total energy rates of the outflowing gas, calculated as:
 \begin{align}
     \dot{p}_\mathrm{out} &= \int_{\partial S}\ \rho \ (v \cdot \hat{n}) (v \cdot \hat{r})\ dA \\
     \dot{E}_\mathrm{out} &= \int_{\partial S}\ \rho \ (v \cdot \hat{n})\ (\frac{v^2}{2} + \ \ e_\mathrm{int})\ dA.
 \end{align}
 
-Here $\hat{r}$ is the radial unit vector, $e_\mathrm{int}$ is the specific internal energy of the gas, and $dA$ is the area element of the surface. The first (second) term in the integrand of $\dot{E}_\mathrm{out}$ correspond to the kinetic (thermal) energy of the gas. Both the momentum and energy flux exhibit behavior qualitatively similar to $\dot{M}_\mathrm{out}$, rising sharply following the onset of supernovae and subsequently declining as gas is expelled from the system. 
+Here $\hat{r}$ is the radial unit vector with respect to the stellar center of mass, $e_\mathrm{int}$ is the specific internal energy of the gas, and $dA$ is the area element of the surface. The first (second) term in the integrand of $\dot{E}_\mathrm{out}$ correspond to the kinetic (thermal) energy of the gas. Both the momentum and energy flux exhibit behavior qualitatively similar to $\dot{M}_\mathrm{out}$, rising sharply following the onset of supernovae and subsequently declining as gas is expelled from the system. 
 
 To compare these outflow rates with the energy and momentum available from feedback, we need the rate at which supernovae detonate. The rate of supernovae, $\dot{N}_\mathrm{SNe}$, in the simulations is insensitive to radiation and metallicity, rising steeply to a peak of $6.4\times10^6\ \mathrm{Myr}^{-1}$ at $10.5\ \mathrm{Myr}$ across all the runs. After this, the rate of detonation declines as the massive stars have died off, reaching to $\dot{N}_\mathrm{SNe} \sim 4\times10^6\ \mathrm{Myr}^{-1}$ at the simulation end time of $20\ \mathrm{Myr}$. Each supernova deposits an average kinetic energy of $10^{51}\ \mathrm{erg}$ into the ISM, along with $\sim 10 M_\odot$ of stellar material as ejecta. % \textcolor{red}{this propagates through the surrounding gas and pushes on it outward}
 
@@ -304,7 +346,7 @@ Because so little of this energy is lost to radiation, the winds retain the full
     \label{fig:feedback_snapshots}
 \end{figure*}
 
-The fiducial run includes both radiation and supernovae, so on its own it cannot show which of them stops star formation and drives the outflows. To separate their effects, we compare runs with the same initial conditions in which each mechanism is switched on in isolation (Table \ref{tab:tab1}).
+The fiducial run includes the combined effects of radiative feedback and supernovae, which complicates disentangling their relativel roles in regulating star formation and driving outflows. To isolate their effects, we compare runs with the same initial conditions in which each mechanism is systematically switched on/off (Table \ref{tab:tab1}).
 Figure \ref{fig:mstar_runs} shows the integrated star formation efficiency (SFE) as a function of time, 
 \begin{align}\label{eq1:sfe}
     \epsilon_* \equiv \frac{M_*}{M_{g,0}}
@@ -324,11 +366,11 @@ Collapse dominates throughout the runtime of the $\mathtt{RHDOnly}$ simulation, 
 % where $\langle \sfrac{\dot{p}_*}{M_*}\rangle$ is the rate of specific momentum injection by radiation \citep{2019MNRAS.483.5548G}. Neglecting gas self-gravity, the ratio of the gravitational pressure to the Eddington pressure from UV radiation is given by
 
 
-Similar to the fiducial simulation, the $\mathtt{SNeOnly}$ run stop forming stars after $t = 6.7$ Myr and plateau at $\epsilon_* \sim 75\%$ (Figure \ref{fig:mstar_runs}).
+On the other hands, the runs including only supernova feedback ($\mathtt{SNeOnly}$) behave similarly to the fiducial run, quenching star formation after $t = 6.7$ Myr and plateauing at $\epsilon_* \sim 75\%$ (Figure \ref{fig:mstar_runs}).
 
 This coincides with the detonation of the first supernovae, which shock the ISM to $T \sim 10^7\ \mathrm{K}$ and ionize it (Figure \ref{fig:feedback_snapshots}). In addition to quenching star formation, the feedback from supernovae is responsible for disrupting the ISM and driving radial outflows (Figure \ref{fig:phase_diagram}). 
 
-Taken together, these results indicate that supernova feedback is the mechanism capable of halting star formation in the dense gas reservoirs of massive ($10^{11} M_\odot$) haloes in the early Universe, and so may help explain how the UV-bright galaxies that motivated this work clear their gas and dust.
+Taken together, these results indicate that supernova feedback is the primary mechanism capable of halting star formation and driving outflows in the dense gas reservoirs of massive ($10^{11} M_\odot$) haloes in the early Universe. Radiative feedback through photoionization and radiation pressure, on the other hand, is unable to compete with gravity and has a mild effect on the dynamics in these systems.
 
 \begin{figure*}[ht!]
     \centering
@@ -389,17 +431,15 @@ The ability of gas to cool effectively is strongly sensitive to its metallicity,
     \label{fig:fesc}
 \end{figure*}
 % The rest-frame UV luminosity of a starburst galaxy, as well as its capacity to ionize the surrounding intergalactic medium, depends on 
-As the interstellar gas and dust are dispersed by supernova-feedback, the fraction of radiation that escapes the system, $f_\mathrm{esc}$, increases with time (Figure \ref{fig:fesc}). $f_\mathrm{esc}$ depends on the relative rates of absorption and emission of UV photons, given by: 
+As the interstellar gas and dust are dispersed by supernova-feedback, the fraction of radiation that escapes the system, $f_\mathrm{esc}$, increases with time. $f_\mathrm{esc}$ depends on the relative rates of absorption and emission of UV photons, given by: 
 \begin{align}
     f_\mathrm{esc,\nu} = 1 - \frac{\sum (\dot{E}_\mathrm{dust,\nu} + \dot{E}_\mathrm{gas,\nu})dV}{\sum_* L_{*,\nu}}.
 \end{align}
-The subscript $\nu$ denotes a frequency band, and $L_{*,\nu}$ is the total luminosity of the stellar population in that band. The radiation absorbed by gas and dust is $\dot{E}_{x,\nu} = \kappa_{x,\nu} \rho c E_{r,\nu}$. The dust opacities $\kappa_{\mathrm{dust},\nu}$ are taken from \citet{2011ApJ...732..100D}, while the gas opacity comes from the cross-section of hydrogen to Lyman continuum photons, and is zero in the other bands.
+The subscript $\nu$ denotes a frequency band, $L_{*,\nu}$ the total luminosity of the stellar population in that band, and $\dot{E}$ denotes the radiation absorbed by dust and gas. We calculate $f_\mathrm{esc}$ in all three frequency bands considered by our simulations: extreme UV (EUV), Lyman-Werner (LW) and photoelectric (PE)
 
-We calculate $f_\mathrm{esc}$ in three frequency bands: extreme UV (EUV), Lyman-Werner (LW) and photoelectric (PE). EUV photons, with energies above $13.6\ \mathrm{eV}$, are absorbed by and ionize neutral hydrogen (HI). LW radiation, with energies $h\nu \in (11.2,13.6)\ \mathrm{eV}$, is absorbed by and dissociates molecular hydrogen, while the PE band, $h\nu \in (6,11.2)\ \mathrm{eV}$, is primarily absorbed by dust grains. 
+In the $\mathtt{SNeRHD,f}$ run, LW and PE radiation begin escaping the system immediately upon the formation of the first star clusters due to their low dust abundances, reaching $f_\mathrm{esc} \sim 30\%$ by $t_\mathrm{det}$ (Figure \ref{fig:fesc}). This is shown in the sharp increase of $f_\mathrm{esc}$ in the $\mathtt{SNeRHD}$ run coincident with the onset of the first supernova explosions. Through the cumulative effect of SNe for a further $\sim 5$ Myr, the escape fraction of LW (PE) photons rises to $75\%$ ($80\%$). The $f_\mathrm{esc,EUV}$ values are significantly lower and rises more gradually compared to the other two bands due to the additional opacity from neutral gas, reducing which requires lowering the densities through an outflow. 
 
-In the $\mathtt{SNeRHD,f}$ run, LW and PE radiation begin escaping the system immediately upon the formation of the first star clusters, reaching $f_\mathrm{esc} \sim 30\%$ by $t_\mathrm{det}$ (Figure \ref{fig:fesc}). This is shown in the sharp increase of $f_\mathrm{esc}$ in the $\mathtt{SNeRHD}$ run coincident with the onset of the first supernova explosions. After supernovae have been detonating for $\sim 5$ Myr, the escape fraction of LW (PE) photons has risen to $75\%$ ($80\%$). The $f_\mathrm{esc,EUV}$ rises more gradually compared to the other two bands, as the radiation must first ionize the surrounding HI before the system becomes transparent to EUV photons. 
-
-The effect of supernovae on the escape fraction is most pronounced at the lowest metallicity, where approximately $80\%$ of EUV photons, and $\gtrsim 95\%$ of LW and PE escape the system by t = 20 Myr. At higher metallicities, the increased dust content of the ISM leads to more absorption of photons across all three bands: the $Z=Z_\odot$ run leaks $3\times$ less PE radiation than the fiducial metallicity run, and $7\times$ less EUV radiation. This is primarily because of the enhanced attenuation of PE photons by dust and the absorption of EUV and LW photons by the larger column densities of neutral gas.
+The effect of supernovae on the escape fraction is most clearly seen at the lowest metallicity, where approximately $80\%$ of EUV photons, and $\gtrsim 95\%$ of LW and PE escape the system by t = 20 Myr. At higher metallicities, the increased dust content of the ISM leads to more absorption of photons across all three bands: the $Z=Z_\odot$ run leaks $3\times$ less PE radiation than the fiducial metallicity run, and $7\times$ less EUV radiation, primarily due to their enhanced dust columns.
 
 Since most of the ionizing photons leave the system once the gas has been cleared, the starburst also affects the gas beyond the galaxy: as these escaping photons propagate into the neutral intergalactic medium (IGM), they ionize a bubble around the system, whose size $R_\mathrm{ion}$ we now estimate.
 
@@ -450,7 +490,7 @@ If the UV-bright galaxies observed by JWST at Cosmic Dawn go through a similar p
     \label{fig:av_muv}
 \end{figure}
 
-So far we have considered a system characteristic of the early universe, with a metallicity of $0.01 Z_\odot$. The primary difference in present-day conditions is a higher metallicity, and therefore a higher dust content, which affects both the thermodynamics of the outflows and how visible the system is. Below, we examine how the thermal structure of the outflows changes when the metallicity of the gas is increased by a factor of 10 and 100 in the $\mathtt{SNeRHD,0.1Z}_\odot$ and $\mathtt{SNeRHD,Z}_\odot$ runs, respectively. In Figure \ref{fig:outflow_phases} we compare the bulk properties of the outflows--$\overline{\langle v_\mathrm{out} \rangle}$,$M_\mathrm{out}$, $p_\mathrm{out}$, $E_\mathrm{out}$-- (defined in Section \ref{sec:bulk}) in the $\mathtt{SNeRHD,f}$, $\mathtt{SNeRHD,0.1Z}_\odot$, and $\mathtt{SNeRHD,Z}_\odot$ runs. 
+So far we have considered a system with a very low metallicity of $0.01 Z_\odot$. We also consider higher metallicities more reflective of massive systems, with correspondingly higher dust content, both of which affects the thermodynamic phase structure of multiphase gas. Below, we examine how the thermal structure of the outflows changes when the metallicity of the gas is increased by a factor of 10 and 100 in the $\mathtt{SNeRHD,0.1Z}_\odot$ and $\mathtt{SNeRHD,Z}_\odot$ runs, respectively. In Figure \ref{fig:outflow_phases} we compare the bulk properties of the outflows--$\overline{\langle v_\mathrm{out} \rangle}$,$M_\mathrm{out}$, $p_\mathrm{out}$, $E_\mathrm{out}$-- (defined in Section \ref{sec:bulk}) in the $\mathtt{SNeRHD,f}$, $\mathtt{SNeRHD,0.1Z}_\odot$, and $\mathtt{SNeRHD,Z}_\odot$ runs. 
 
 The total mass carried out remains broadly similar across the three metallicities, at $\sim 2\times 10^9 M_\odot$, as does the fraction of the $M_\mathrm{out}$ residing in the WNM. On the other hand, there is a systematic decrease in the HIM, with the outflow mass in the HIM being $20\%$ less in the $\mathtt{SNeRHD,0.1Z}_\odot$, and half in the  $\mathtt{SNeRHD,Z}_\odot$, in comparison to the fiducial run. The WIM also decreases, albeit moderately, by $\sim 30\%$ to $\approx 3\times10^8M_\odot$ in the higher metallicity runs. Correspondingly, the CNM now makes $8\%$ ($10\%$) of the wind mass at $Z=0.1Z_\odot$ ($Z=Z_\odot$). Since the total mass stays roughly constant, these trends imply that the outflowing mass shifts from the hot phase into cooler phases as the metallicity increases. 
 % \textcolor{magenta}{confirm this interpretation}
@@ -458,10 +498,10 @@ The total mass carried out remains broadly similar across the three metallicitie
 The outflow velocity averaged over the winds is broadly consistent across $\mathtt{SNeRHD,f}$,$\mathtt{SNeRHD,0.1Z}_\odot$, and $\mathtt{SNeRHD,Z}_\odot$, as is the relative speeds of the warm and hot phases. The velocity of the HIM increases moderately with metallicity, reaching $2100\ \mathrm{km\ s^{-1}}$ in the $\mathtt{SNeRHD,Z}_\odot$ run. Both warm phases also speed up with Z, with a $40\%$ increase in $\langle v \rangle$ from the fiducial metallicity to solar. The CNM, which was predominantly inflowing in $\mathtt{SNeRHD,f}$, is now part of the outflow, as more of the outflowing hot material cools onto cooler gas and/or is entrained in the outflow. 
 % \textcolor{red}{with velocities of $number \mathrm{km\ s^{-1}}$ at 0.1 zsun and zun.}
 
-The partition of momentum and energy between the phases reflects the competing effects of the trends in mass and velocity. The total momentum is $p_\mathrm{out} \sim 3\times10^{12}\ M_\odot \mathrm{km\ s^{-1}}$ across the three runs. $p_\mathrm{out,HIM}$ decreases by about $40\%$ from $0.01Z_\odot$ to solar metallicity, accompanied by an increase in the fraction of the total momentum residing in the WNM and CNM phases, which follows from the shift in mass out of the hot phase. 
+The partition of momentum and energy between the phases reflects the competing effects of the trends in mass and velocity. The total momentum is $p_\mathrm{out} \sim 3\times10^{12}\ M_\odot \mathrm{km\ s^{-1}}$ across the three runs. $p_\mathrm{out,HIM}$ decreases by about $40\%$ from $0.01Z_\odot$ to solar metallicity, accompanied by an increase in the fraction of the total momentum residing in the WNM and CNM phases, which follows from the shift in mass out of the hot phase. The total energy carried by the outflows also decreases with Z---while the $\mathtt{SNeRHD,f}$ and $\mathtt{SNeRHD,0.1Z}_\odot$ runs are energy conserving ($E_\mathrm{out}\sim N_\mathrm{SNe} \times 10^{51}\ \mathrm{erg}$), the energy carried by the outflows is about $\sim 30\%$ lower. This is consistent with the significantly higher cooling expected from collisionally excited metal lines at higher metallicities that dominate the cooling.
+
 % \textcolor{red}{much more radial momentum is conserved because the ejecta are cooling adiabatically?}
 
-The total energy carried by the outflows also decreases with Z---while the $\mathtt{SNeRHD,f}$ and $\mathtt{SNeRHD,0.1Z}_\odot$ runs are energy conserving ($E_\mathrm{out}\sim N_\mathrm{SNe} \times 10^{51}\ \mathrm{erg}$), the energy of the winds at solar metallicity is $E_\mathrm{out}(Z_\odot) \sim 0.7 N_\mathrm{SNe} \times 10^{51}\ \mathrm{erg}$. This indicating that ISM gas in conditions more similar to the local universe radiatively cools more effectively. The low metal and dust abundances at the fiducial metallicity ($0.01Z_\odot$) limit the radiative cooling efficiency of the hot gas in the $\mathtt{SNeRHD,f}$ run.
 
 
 % \newpage
@@ -560,7 +600,10 @@ If the outflowing gas does not fully escape and instead rains back onto the syst
 \subsubsection{Resolution}
 To check for numerical convergence, we run simulations at two different spatial resolutions, $128^3$ and $256^3$, for the four different feedback cases. Figure \ref{fig:resolution} shows that independent of feedback physics,  the stellar mass formed per timestep is consistent with one another for the 20 Myr duration. Although the total stellar mass is the same, we find that the number of star clusters increases, with a proportional decrease in the mass per cluster. Since the total stellar mass determines the momentum and energy deposited by supernovae, the bulk properties of the outflows remain the same across resolution. We therefore conclude that our primarily results are numerically converged.
 
+\subsubsection{Cluster Ages}
+
 After they have formed, the sink particles in our simulations are allowed to continuously accrete mass, which artificially decreases their age. This delays the onset of first supernova by approximately 2.5 Myr, about a freefall time. If the sink particle ages were not reduced in this way, e.g., by allowing multiple age bins per sink, the stellar population would age and die up to $t = 2.5$ Myr earlier, quenching star formation at $\epsilon_* \sim 0.5$.
+\textcolor{orange}{step through and quote what the epsilon would be etc, but that it doesn't affect the bulk results. also there are counterbalancing effects absed on accretion onto the protostar, multiple evolution -- this is one among many approximations that we make and it is a reasonable one}
 % This much stellar mass would still produce enough supernovae to disperse the gas is still comparatively high}
 
     
