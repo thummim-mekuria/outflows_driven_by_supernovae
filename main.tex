@@ -396,7 +396,7 @@ Following the multiphase ISM framework of \citet{1977ApJ...218..148M}, we partit
 \textcolor{pink}{Figure \ref{fig:phase_diagram}} compares the outflows across the four physics cases, showing the average velocity and the total mass, momentum and energy carried through the surface at $r = 1$ kpc by each phase of the gas. In the $\mathtt{HD}$ and $\mathtt{RHD}$ runs, the velocity of the gas is dominated by inflow over the whole course of the simulations. On the other hand, both simulations with supernovae have HIM with average velocities of $1800\ \mathrm{km\ s^{-1}}$ over this same period. The WNM and WIM have outward velocities of $240-330\ \mathrm{km\ s^{-1}}$ ($\sim 0.5 v_\mathrm{esc}$) in $\mathtt{SNe}$ and $\mathtt{SNeRHD}$ runs.
 
 The total gas mass transported by the outflows over the course of the simulation is: 
-\begin{equation}
+\textcolor{red}{remove and say in words, also make sure to say how $\angle v \rangle$ is being caluclated}\begin{equation}
     M_\mathrm{out} = \int_{t=6.7\ \mathrm{Myr}}^{20} \dot{M}_\mathrm{out} \Delta t
 \end{equation}
  Integrating $\dot{M}_\mathrm{out}$ over this period, the total gas mass carried out by the outflows is approximately equal in the $\mathtt{SNe}$ and $\mathtt{SNeRHD}$ runs, $\sim 2.5\times 10^9\ M_\odot$. However, the partitioning of this total mass between the phases is different. The outflows in the $\mathtt{SNe}$ run are made up of equal amounts of HIM and WNM ($\sim 10^9\ M_\odot$), as well as $8\times 10^8 M_\odot$ of CNM. Radiation photoionizes this gas into $5 \times 10^8 M_\odot$ of WIM in the fiducial run, which also has slightly more mass in the WNM ($1.12\times 10^9$) than  $\mathtt{SNe}$. There is about the same amount of HIM ($8.3\times 10^8 M_\odot$) in both runs, which is reflective of the similar rate of supernovae between them.
@@ -407,7 +407,7 @@ While the HIM carries only about $30\%$ of the total outflow mass, it dominates 
 This demonstrates that the supernova-driven winds are unable to radiate away thermal energy before they reach the surface at $\sim 1\ \mathrm{kpc}$.
 % \textcolor{red}{why does the cnm overtake the wnm in p and e when it has smaller v and m?}
 % \textcolor{red}{We also look at the fluxes through a surface at the edge of the simulation, r = 1.4kpc, and the energy is still dominated by thermal /  all the numbers are the same??}
-The ability of gas to cool effectively is strongly sensitive to its metallicity, line cooling drives radiative losses at temperatures of $T\ \in (10^5,\ 10^7)\ \mathrm{K}$. In the following section, we discuss how the bulk outflow properties depend on gas metallicity.
+The ability of gas to cool effectively is strongly sensitive to its metallicity, line cooling drives radiative losses at temperatures of $T\ \in (10^5,\ 10^7)\ \mathrm{K}$. In the following section, we discuss how the bulk outflow properties depend on gas metallicity.\textcolor{red}{consistency check}
 
 
 \subsection{Photon escape fractions}
