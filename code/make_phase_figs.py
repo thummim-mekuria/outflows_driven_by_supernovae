@@ -127,5 +127,5 @@ if __name__ == "__main__":
     tt = lambda s: rf"$\mathtt{{{s}}}$"
     figure([(tt("HD"), "HD"), (tt("RHD"), "RHD"), (tt("SNe"), "SNe"), (tt("SNeRHD"), "SNeRHD,f")],
            os.path.join(ROOT, "outputs", "figures", f"phases_runs_thr{THR:.2f}.png"), z_zsun=0.01)
-    figure([(r"$10^{-2}_{\rm fid}$", "SNeRHD,f"), (r"$10^{-1}$", None), ("1", "SNeRHD,Zsun")],
+    figure([(r"$10^{-2}$", "SNeRHD,f"), (r"$10^{-1}$", None), ("1", "SNeRHD,Zsun")],
            os.path.join(ROOT, "outputs", "figures", f"phases_Z_thr{THR:.2f}.png"), xlabel=r"Z [$Z_\odot$]")
