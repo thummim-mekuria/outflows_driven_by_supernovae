@@ -63,7 +63,8 @@ FIG_W = MARGIN["left"] + NCOL * PANEL_IN + (NCOL - 1) * COL_GAP_IN + MARGIN["rig
 TROW = FIGURE == "fig6"              # extra row: volume-averaged T along z
 XZROW = False                        # extra row: x-z Sigma (projection along y); switched off
 SIGROW = FIGURE != "fig6"            # fig6 drops the Sigma row; its column titles/scale bar move to the T row
-FIG_H = MARGIN["bottom"] + PANEL_IN * (SIGROW + PH_ASPECT + TROW + XZROW) + MARGIN["top"]
+ROW_GAP_IN = 0.3 if FIGURE != "fig6" else 0.0   # vertical gap between the Sigma row and the phase diagram below it
+FIG_H = MARGIN["bottom"] + PANEL_IN * (SIGROW + PH_ASPECT + TROW + XZROW) + ROW_GAP_IN + MARGIN["top"]
 
 FS = 32                              # titles, axis and colorbar labels
 TICK_FS = 26
@@ -244,7 +245,7 @@ def phase_panel(ds, fig, rect, first, xlabel):
 fig = plt.figure(figsize=(FIG_W, FIG_H))
 w, h, hp = PANEL_IN / FIG_W, PANEL_IN / FIG_H, PH_ASPECT * PANEL_IN / FIG_H
 y_ph = MARGIN["bottom"] / FIG_H
-y_T = y_ph + hp                      # temperature row (only used when TROW)
+y_T = y_ph + hp + ROW_GAP_IN / FIG_H  # temperature row (only used when TROW)
 y_xz = y_T + (h if TROW else 0)      # x-z Sigma row (only used when XZROW)
 y_sig = y_xz + (h if XZROW else 0)
 TOP_Y = y_sig if SIGROW else y_T     # row carrying the column titles and (for col 0) the scale bar

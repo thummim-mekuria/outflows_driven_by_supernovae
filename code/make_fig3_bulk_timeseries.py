@@ -1,4 +1,4 @@
-"""Regenerate fig3.png (paper Fig. 3, \\label{fig:outflow_rates}): bulk outflow time series for the fiducial
+"""Regenerate fig5.png (paper Fig. 3, \\label{fig:outflow_rates}): bulk outflow time series for the fiducial
 SNeRHD,f run -- v_out, Mdot_out, pdot_out, Edot_out vs t, with t_det marked and analytic per-SN reference lines.
 
 This is a reconstruction of make_paper_figs.ipynb's make_fig_5() (its internal name for this figure; the paper's
@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 CACHE = "/Users/thummimm/Documents/research/cca/data/cache"
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-OUTFILE = os.path.join(ROOT, "fig3.png")
+OUTFILE = os.path.join(ROOT, "fig5.png")
 
 V_ESC = 665.0          # km/s at r=1kpc (paper text; matches make_phase_figs.py)
 Z_ZSUN = 0.01          # fiducial run metallicity
@@ -54,11 +54,11 @@ def main():
     plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "stix", "font.size": 20})
     fig, axs = plt.subplots(1, 4, figsize=(19.56, 5.825))
 
-    titles = [r"$\langle v_{\rm out}\rangle$", r"$\dot M_{\rm out}$", r"$\dot p_{\rm out}$", r"$\dot E_{\rm out}$"]
-    ylabels = [r"km s$^{-1}$", r"$M_\odot$ Myr$^{-1}$", r"$M_\odot$ km s$^{-1}$ Myr$^{-1}$", r"erg Myr$^{-1}$"]
+    ylabels = [r"$\langle v_{\rm out}\rangle$ [km s$^{-1}$]", r"$\dot M_{\rm out}$ [$M_\odot$ Myr$^{-1}$]",
+               r"$\dot p_{\rm out}$ [$M_\odot$ km s$^{-1}$ Myr$^{-1}$]", r"$\dot E_{\rm out}$ [erg Myr$^{-1}$]"]
 
     axs[0].plot(t, v_out, "k")
-    axs[0].axhline(V_ESC, color="gray"); axs[0].text(0.3, V_ESC + 40, r"$v_{\rm esc}$", color="gray")
+    axs[0].axhline(V_ESC, color="gray"); axs[0].text(t_det + 0.3, V_ESC + 40, r"$v_{\rm esc}$", color="gray")
     axs[0].axhline(0, color="gray", ls="--", lw=1, alpha=0.6, zorder=0)
 
     axs[1].plot(t, Mdot, "k"); axs[1].plot(t, Mdot_sne, color="gray")
@@ -70,10 +70,10 @@ def main():
     axs[3].plot(t, Edot, "k"); axs[3].plot(t, Edot_sne, color="gray")
     axs[3].text(11, Edot_sne[np.searchsorted(t, 11)] * 1.15, r"$\dot E_{\rm SNe}$", color="gray")
 
-    for ax, ttl, yl in zip(axs, titles, ylabels):
-        ax.set_title(ttl); ax.set_ylabel(yl, labelpad=2)
+    for ax, yl in zip(axs, ylabels):
+        ax.set_ylabel(yl, labelpad=2)
         ax.axvline(t_det, color="gray", lw=1)
-        ax.set_xlim(0, 20)
+        ax.set_xlim(t_det, 20)
     for ax in axs[1:]:
         ax.set_yscale("log")
     axs[1].set_ylim(1e4, 1e9); axs[2].set_ylim(1e6, 1e14); axs[3].set_ylim(1e52, 1e59)
