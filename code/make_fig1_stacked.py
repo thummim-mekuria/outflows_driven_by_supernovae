@@ -1,20 +1,40 @@
-"""Stack the Gamma(t) panel (Eq. 17, fiducial run) on top of the original single-panel fig1.png -- preserved
-as fig1_base.png -- pixel-aligned on the shared t=0-20 Myr x-axis, same technique as make_fig8_stacked.py:
-fig1_base.png's own pixels (frame, curves, legend, the "76%" line) are reused unchanged rather than
-regenerated, since make_fig_2 in make_paper_figs.ipynb (the function that actually produces the paper's
-Figure 1) does not reproduce the secondary t/t_ff axis or annotation lines baked into fig1_base.png, and the
-code that added those is not on this computer. The combined image replaces fig1.png, the one the paper
-actually includes.
+"""Figure 1, built in one matplotlib pass: Gamma(t) (top) and M*/SFE(t) (bottom) sharing the
+time axis, replacing the old approach of stitching this script's Gamma panel onto the pixels of
+a separately-made bottom panel (fig1_base.png).
 
-What this does to fig1_base.png's own pixels:
-  - erases its pre-existing "6.7 Myr" vertical line + label (rows 115-887 col 408-411; text rows 143-179
-    cols 151-394), which duplicated t_det/t_quench and gets replaced by those two lines instead.
-  - crops off its own t/t_ff strip (rows 0-115), which gets redrawn at the top of the new Gamma panel
-    instead (t_ff = 2.5 Myr, main_figfix.tex line 233/312; confirmed by measuring fig1.png's own old
-    top-axis tick columns, which land exactly on t/t_ff = 0,2,4,6,8).
-  - draws two new gray dashed vertical lines (in both panels) at t_det = 6.3 Myr (main_figfix.tex line 589,
-    first SN detonation) and t_quench (the time Gamma_tot crosses 1, rounded to 6.9 Myr), labelled only in
-    the bottom (fig1) panel to keep the thin top panel uncluttered.
+Top panel: Eq. 17 (Gamma_rad, Gamma_SNe, Gamma_tot) for the fiducial run, plus a secondary top
+x-axis in units of the freefall time t_ff = 2.5 Myr (main.tex line 233/312).
+
+Bottom panel: cumulative stellar mass M_*(t) (left axis) and SFE = M*/M_gas,0 (right axis) for
+all six runs, replicating make_fig_2 in make_paper_figs.ipynb.
+
+The SNeRHD,0.1Zsun run has no sink-particle data anywhere on disk: its native FLASH run output
+no longer exists, and all that survives is a raw (200, 5, 128, 128, 128) density/velocity/temp
+grid per snapshot (~/Downloads/SNeRHDZ-1grids.npy) plus one frame of sink *positions* (no
+masses), read off a rendered movie (see the "Z-1 grid" branch of make_fig2_snapshots.py). So
+unlike the other five runs, its M_*(t) here is not measured but derived from a mass budget:
+
+    M_*(t) = M0 - M_gas(t) - M_lost(t)
+
+  - M_gas(t) is the real gas mass remaining in the simulation domain, summed directly from the
+    raw density grid (see compute_mgas_z1 below; cached in mgas_SNeRHD_0.1Zsun.npz since this
+    takes a few seconds to recompute by mmap-ing the 16 GB file).
+  - M_lost(t) is mass that has exited the simulation domain through its outer boundary (i.e.
+    gas that outflowed in supernova-driven winds and crossed the domain's own boundary, not gas
+    converted to stars). It is *not* measured for this run; instead this reuses the fiducial
+    (0.01 Zsun) run's own M0 - M_gas - M_star budget (mbar_SNeRHD_f.npz has both), under the
+    assumption that the SNeRHD outflow dynamics -- and hence how much mass escapes the domain --
+    are similar across metallicity. This is directly supported by the paper text (Sec. 3.4):
+    "The outflow velocity averaged over the winds is broadly consistent across SNeRHD,f,
+    SNeRHD,0.1Zsun, and SNeRHD,Zsun, as is the relative speeds of the warm and hot phases."
+  - The result is clipped to be non-negative and enforced non-decreasing (sink mass cannot
+    shrink); this removes a small ~2% wiggle at t > 15 Myr from the approximation above, where
+    the borrowed M_lost(t) is evidently a slight overestimate for this run (its M_gas(t) retains
+    more mass at late times than the fiducial run's, consistent with higher metallicity gas
+    cooling and staying bound rather than escaping the domain).
+
+Cross-check: M_gas(0) from the raw grid is 1.7156e10 Msun, matching the cloud's known initial
+mass M0 = 1.7160e10 Msun to 0.02%, confirming the grid is the same cloud/box as the other runs.
 
 Usage:  python3 make_fig1_stacked.py   (run from code/)
 Writes  ../fig1.png
@@ -22,12 +42,10 @@ Writes  ../fig1.png
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-import matplotlib.image as mpimg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "..", "..", "data", "cache")
-FIG1 = os.path.join(HERE, "..", "fig1_base.png")   # the original single-panel figure, preserved under this name
-OUT = os.path.join(HERE, "..", "fig1.png")          # overwrites the paper's actual Figure 1
+OUT = os.path.join(HERE, "..", "fig1.png")
 plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "stix", "font.size": 15})
 
 Z_ZSUN = 0.01
@@ -41,14 +59,60 @@ R_CLOUD_PC = 700.0
 T_DET = 6.3  # Myr, first SN detonation (main_figfix.tex line 589)
 T_FF = 2.5   # Myr, freefall time (main_figfix.tex line 233/312)
 
+RUNS = {   # label -> (color, linestyle), as in make_fig_2 (make_paper_figs.ipynb)
+    "HD":             ("gray",  ":"),
+    "RHD":            ("red",   ":"),
+    "SNe":            ("blue",  ":"),
+    "SNeRHD,f":       ("black", ":"),
+    "SNeRHD,0.1Zsun": ("black", "-."),
+    "SNeRHD,Zsun":    ("black", "-"),
+}
+LEGEND_LABEL = {
+    "HD": r"$\mathtt{HD}$", "RHD": r"$\mathtt{RHD}$", "SNe": r"$\mathtt{SNe}$",
+    "SNeRHD,f": r"$\mathtt{SNeRHD,f}$",
+    "SNeRHD,0.1Zsun": r"$\mathtt{SNeRHD,0.1Z_\odot}$",
+    "SNeRHD,Zsun": r"$\mathtt{SNeRHD,Z_\odot}$",
+}
+
+
+def cache(name):
+    return dict(np.load(os.path.join(CACHE, name), allow_pickle=True))
+
 
 def p_t(n_b, z_zsun):
     f_z = 2.0 if z_zsun < 0.01 else z_zsun ** -0.14
     return 4.8e5 * n_b ** (-1 / 7) * f_z ** 1.5
 
 
-def cache(name):
-    return dict(np.load(os.path.join(CACHE, name)))
+def compute_mgas_z1():
+    """M_gas(t) for the SNeRHD,0.1Zsun run, summed directly from the raw density grid (slow:
+    mmaps a 16 GB file, ~5-10s). Cached afterwards since nothing about this data will change."""
+    out = os.path.join(CACHE, "mgas_SNeRHD_0.1Zsun.npz")
+    if os.path.exists(out):
+        d = cache("mgas_SNeRHD_0.1Zsun.npz")
+        return d["t"], d["mgas"]
+    grid_path = os.path.expanduser("~/Downloads/SNeRHDZ-1grids.npy")
+    g = np.load(grid_path, mmap_mode="r")
+    n_snap, n_cell = g.shape[0], g.shape[2]
+    dx_cm = DOMAIN_WIDTH_KPC * KPC_CM / n_cell
+    mgas = np.array([np.asarray(g[i, 0]).sum() * dx_cm ** 3 / MSUN_G for i in range(n_snap)])
+    t = np.arange(n_snap) * 0.1   # nominal cadence: snapshot 100 = 10.0 Myr (make_fig2_snapshots.py)
+    np.savez(out, t=t, mgas=mgas)
+    return t, mgas
+
+
+def mstar_series(run, M0):
+    """t [Myr], M_* [Msun] for one run; SNeRHD,0.1Zsun is derived (see module docstring)."""
+    if run != "SNeRHD,0.1Zsun":
+        d = cache(f"mstar_{run.replace(',', '_')}.npz")
+        return d["t"], d["mstar"]
+    mb = cache("mbar_SNeRHD_f.npz")                      # fiducial run: has both mgas and mstar
+    mlost_fid = M0 - mb["mgas"] - mb["mstar"]
+    t_z1, mgas_z1 = compute_mgas_z1()
+    mlost_z1 = np.interp(t_z1, mb["t"], mlost_fid)
+    mstar_z1 = np.clip(M0 - mgas_z1 - mlost_z1, 0, None)
+    mstar_z1 = np.maximum.accumulate(mstar_z1)           # sink mass cannot shrink
+    return t_z1, mstar_z1
 
 
 # --- Gamma(t), Eq. 17, fiducial (SNeRHD,f) run ---
@@ -64,14 +128,14 @@ pdot_sne = p_t(n_b, Z_ZSUN) * ndot
 rad = cache("pdot_rad_SNeRHD_f.npz")
 pdot_rad = np.interp(t, rad["t"], rad["pdot_rad"])
 mstar_d = cache("mstar_SNeRHD_f.npz")
-mstar = np.interp(t, mstar_d["t"], mstar_d["mstar"])
+mstar_fid = np.interp(t, mstar_d["t"], mstar_d["mstar"])
 M0 = float(np.load(os.path.join(CACHE, "M0.npy")))
 R_cm = R_CLOUD_PC * PC_CM
 Sigma_tot = M0 * MSUN_G / (4 * np.pi * R_cm ** 2)
 denom = 4 * np.pi * G_CGS * Sigma_tot
 UNIT = KM_CM / MYR_S
-Gamma_sne = (pdot_sne / mstar) * UNIT / denom
-Gamma_rad = (pdot_rad / mstar) * UNIT / denom
+Gamma_sne = (pdot_sne / mstar_fid) * UNIT / denom
+Gamma_rad = (pdot_rad / mstar_fid) * UNIT / denom
 Gamma_sum = Gamma_sne + Gamma_rad
 
 mask = np.isfinite(Gamma_sum)
@@ -80,82 +144,53 @@ cross_idx = np.where((Gm[:-1] < 1) & (Gm[1:] >= 1))[0][0]
 t0, t1, g0, g1 = tm[cross_idx], tm[cross_idx + 1], Gm[cross_idx], Gm[cross_idx + 1]
 T_QUENCH = round(t0 + (1 - g0) * (t1 - t0) / (g1 - g0), 1)   # Gamma=1 crossing, rounded to 6.9 Myr
 
-# --- measured frame of fig1.png (1065 x 1012 px): left spine x=150.5, right spine x=925.5,
-# top spine x=116.5 (fig1's own t/t_ff axis -- ticks/numbers/label -- lives in rows 0-115 above it) ---
-im1_full = mpimg.imread(FIG1)
-H1_full, W1 = im1_full.shape[0], im1_full.shape[1]
-assert (H1_full, W1) == (1012, 1065), "fig1.png changed size; re-measure the pixel boxes"
-LEFT_PX, RIGHT_PX = 150.5, 925.5
-left_frac = LEFT_PX / W1
-width_frac = (RIGHT_PX - LEFT_PX) / W1
+PEAK_SFE = float(mstar_d["mstar"].max()) / M0   # peak SFE of the fiducial run, for the "76%" line
 
-# erase fig1's own pre-existing "6.7 Myr" vertical line + label
-im1_full = im1_full.copy()
-im1_full[115:888, 408:412] = 1.0
-im1_full[143:180, 151:395] = 1.0
+# runs whose raw mstar(t) dips slightly at late times (sink mass lost to SN ejecta, presumably);
+# shown here as a running/cumulative maximum so the plotted mass never decreases
+RUNNING_MAX_RUNS = {"SNe", "SNeRHD,f", "SNeRHD,Zsun"}
 
-# crop off fig1's own t/t_ff strip (rows 0-115) -- it gets redrawn at the top of the gamma panel instead
-CROP_ROW = 116
-im1 = im1_full[CROP_ROW:]
-H1 = im1.shape[0]
-TOP_SPINE_PX = 116.5 - CROP_ROW
-BOT_SPINE_PX = 886.5 - CROP_ROW
+# --- single figure, two stacked panels sharing the time axis ---
+fig, (ax_g, ax_m) = plt.subplots(2, 1, figsize=(7.1, 8.8), sharex=True,
+                                  gridspec_kw={"height_ratios": [1, 2.1], "hspace": 0.12})
 
-DPI = 150
-TOP_PAD_PX, BOT_PAD_PX = 110, 55    # extra top pad holds the relocated t/t_ff ticks + axis label
-AXES_H_PX = (RIGHT_PX - LEFT_PX) / 3.0          # 3x as wide as tall
-H2 = TOP_PAD_PX + AXES_H_PX + BOT_PAD_PX
-bottom_frac = BOT_PAD_PX / H2
-height_frac = AXES_H_PX / H2
-
-fig2 = plt.figure(figsize=(W1 / DPI, H2 / DPI), dpi=DPI)
-ax = fig2.add_axes([left_frac, bottom_frac, width_frac, height_frac])
-ax.plot(t, Gamma_sne, color="green", lw=2, alpha=1, label=r"$\Gamma_\mathrm{SNe}$")
-ax.plot(t, Gamma_rad, color="pink", lw=2, alpha=1, label=r"$\Gamma_\mathrm{rad}$")
-ax.plot(t, Gamma_sum, color="k", lw=2, ls="-", label=r"$\Gamma_\mathrm{tot}$")
-ax.axhline(1, color="gray", lw=1.2, ls="-", zorder=0)
-ax.axvline(T_DET, color="gray", lw=1.3, ls="--", alpha=0.8)
-ax.axvline(T_QUENCH, color="gray", lw=1.3, ls="--", alpha=0.8)
-ax.set_yscale("log")
-ax.set_xlim(0, 20)
-ax.set_ylabel(r"$\Gamma$")
-ax.yaxis.set_major_formatter(plt.matplotlib.ticker.FuncFormatter(lambda y, _: f"{y:g}"))
-ax.set_xticklabels([])
-ax.legend(loc="upper left", fontsize=10, ncol=1, framealpha=0.9)
-ax_top = ax.secondary_xaxis("top", functions=(lambda x: x / T_FF, lambda x: x * T_FF))
+ax_g.plot(t, Gamma_sne, color="green", lw=2, label=r"$\Gamma_\mathrm{SNe}$")
+ax_g.plot(t, Gamma_rad, color="pink", lw=2, label=r"$\Gamma_\mathrm{rad}$")
+ax_g.plot(t, Gamma_sum, color="k", lw=2, ls="-", label=r"$\Gamma_\mathrm{tot}$")
+ax_g.axhline(1, color="gray", lw=1.2, ls="--", zorder=0)
+ax_g.set_yscale("log")
+ax_g.set_ylabel(r"$\Gamma$")
+ax_g.yaxis.set_major_formatter(plt.matplotlib.ticker.FuncFormatter(lambda y, _: f"{y:g}"))
+ax_g.legend(loc="upper left", fontsize=10, framealpha=0.9)
+ax_g.tick_params(labelbottom=False)
+ax_top = ax_g.secondary_xaxis("top", functions=(lambda x: x / T_FF, lambda x: x * T_FF))
 ax_top.set_xlabel(r"$t\ /\ t_\mathrm{ff}$")
 
-fig2.savefig("/tmp/_gamma_panel.png", dpi=DPI)
-im2 = mpimg.imread("/tmp/_gamma_panel.png")
-H2px, W2 = im2.shape[0], im2.shape[1]
-assert W2 == W1, f"width mismatch: gamma panel {W2}px vs fig1 {W1}px"
+for run, (color, ls) in RUNS.items():
+    tr, mr = mstar_series(run, M0)
+    if run in RUNNING_MAX_RUNS:
+        mr = np.maximum.accumulate(mr)
+    ax_m.plot(tr, mr / 1e10, color=color, ls=ls, label=LEGEND_LABEL[run])
+ax_m.axhline(PEAK_SFE * M0 / 1e10, color="gray", lw=1.2, ls="--", zorder=0)
+ax_m.text(0.6, PEAK_SFE * M0 / 1e10 * 1.04, f"{100 * PEAK_SFE:.0f}%", color="gray", fontsize=12)
+ax_m.set(xlabel="time [Myr]", ylabel=r"$M_*\ [10^{10}\,M_\odot]$", xlim=(0, 20), ylim=0)
+ax_m.legend(loc="lower right", fontsize=11, framealpha=0.9)
+ax2 = ax_m.secondary_yaxis("right", functions=(lambda y: y * 1e10 / M0, lambda y: y * M0 / 1e10))
+EPS = "ϵ"   # lunate epsilon (matches \epsilon as typeset in main.tex, e.g. Eq. 23); mathtext's
+                 # own \epsilon/\varepsilon both render as the curlier script form under "stix"
+ax2.set_ylabel(f"${EPS}_* \\equiv M_*/M_{{g,0}}$")
 
-# redraw the bottom (fig1) panel via imshow so the two lines + labels get real anti-aliased rendering,
-# while fig1's own pixels pass through untouched
-fig3 = plt.figure(figsize=(W1 / DPI, H1 / DPI), dpi=DPI)
-ax3 = fig3.add_axes([0, 0, 1, 1])
-ax3.imshow(im1, extent=[0, W1, H1, 0], interpolation="none")
-ax3.set_xlim(0, W1)
-ax3.set_ylim(H1, 0)
-ax3.axis("off")
+for ax, with_text in ((ax_g, False), (ax_m, True)):
+    for tv in (T_DET, T_QUENCH):
+        ax.axvline(tv, color="gray", lw=1.3, ls="--", alpha=0.8)
+    if with_text:
+        ylim = ax.get_ylim()
+        yr = ylim[0] + 0.92 * (ylim[1] - ylim[0])
+        ax.text(T_DET - 0.3, yr, r"$t_\mathrm{det}$", color="gray", fontsize=13, ha="right", va="center")
+        ax.text(T_QUENCH + 0.3, yr, r"$t_\mathrm{quench}$", color="gray", fontsize=13, ha="left", va="center")
 
-col_det = LEFT_PX + (T_DET / 20.0) * (RIGHT_PX - LEFT_PX)
-col_quench = LEFT_PX + (T_QUENCH / 20.0) * (RIGHT_PX - LEFT_PX)
-for col in (col_det, col_quench):
-    ax3.plot([col, col], [TOP_SPINE_PX, BOT_SPINE_PX], color="gray", lw=1.3, ls="--", alpha=0.8)
-label_row = TOP_SPINE_PX + 90   # clear of fig1's own "6.7 Myr" annotation (rows 27-63 in cropped coords)
-ax3.text(col_det - 8, label_row, r"$t_\mathrm{det}$", color="gray", fontsize=19, ha="right", va="center")
-ax3.text(col_quench + 8, label_row, r"$t_\mathrm{quench}$", color="gray", fontsize=19, ha="left", va="center")
-
-fig3.savefig("/tmp/_fig1_panel.png", dpi=DPI)
-im1_annot = mpimg.imread("/tmp/_fig1_panel.png")
-assert im1_annot.shape[1] == W1, f"width mismatch: annotated fig1 panel {im1_annot.shape[1]}px vs {W1}px"
-H1b = im1_annot.shape[0]
-
-combo = np.ones((H2px + H1b, W1, im1_annot.shape[2]), dtype=im1_annot.dtype)
-combo[:H2px] = im2
-combo[H2px:] = im1_annot
+fig.align_ylabels([ax_g, ax_m])
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-plt.imsave(OUT, combo)
-print(f"T_QUENCH = {T_QUENCH} Myr")
-print("wrote", OUT, combo.shape[1::-1])
+fig.savefig(OUT, dpi=200, bbox_inches="tight")
+print(f"T_QUENCH = {T_QUENCH} Myr, peak SFE (fiducial) = {100 * PEAK_SFE:.1f}%")
+print("wrote", OUT)

@@ -62,7 +62,8 @@ MARGIN = dict(left=1.9, right=2.9, bottom=1.45, top=0.9)
 FIG_W = MARGIN["left"] + NCOL * PANEL_IN + (NCOL - 1) * COL_GAP_IN + MARGIN["right"]
 TROW = FIGURE == "fig6"              # extra row: volume-averaged T along z
 XZROW = False                        # extra row: x-z Sigma (projection along y); switched off
-FIG_H = MARGIN["bottom"] + PANEL_IN * (1 + PH_ASPECT + TROW + XZROW) + MARGIN["top"]
+SIGROW = FIGURE != "fig6"            # fig6 drops the Sigma row; its column titles/scale bar move to the T row
+FIG_H = MARGIN["bottom"] + PANEL_IN * (SIGROW + PH_ASPECT + TROW + XZROW) + MARGIN["top"]
 
 FS = 32                              # titles, axis and colorbar labels
 TICK_FS = 26
@@ -246,6 +247,7 @@ y_ph = MARGIN["bottom"] / FIG_H
 y_T = y_ph + hp                      # temperature row (only used when TROW)
 y_xz = y_T + (h if TROW else 0)      # x-z Sigma row (only used when XZROW)
 y_sig = y_xz + (h if XZROW else 0)
+TOP_Y = y_sig if SIGROW else y_T     # row carrying the column titles and (for col 0) the scale bar
 plots = []
 for col, (run, i0, title) in enumerate(COLUMNS):
     x0 = (MARGIN["left"] + col * (PANEL_IN + COL_GAP_IN)) / FIG_W
@@ -255,10 +257,7 @@ for col, (run, i0, title) in enumerate(COLUMNS):
         vx, vy = np.asarray(g[2]) / 1e5, np.asarray(g[3]) / 1e5                     # km/s (index 2 = v_x, 3 = v_y)
         dx_cm = WIDTH_KPC * 3.0857e21 / rho.shape[0]
         sig = rho.sum(axis=0) * dx_cm / 1.989e33 * 3.0857e18 ** 2                  # Msun/pc^2, [y, x]
-        pa = fig.add_axes([x0, y_sig, w, h]); pa.set_xticks([]); pa.set_yticks([])
         half = WIDTH_KPC / 2
-        pa.imshow(sig, origin="lower", extent=(-half, half, -half, half), cmap=CMAP,
-                  norm=mpl.colors.LogNorm(*SIGMA_LIM), interpolation="nearest")
         # arrows: density-weighted mean along z, sampled at the ARROW_N x ARROW_N bin centres (as yt's to_frb)
         pvx, pvy = (rho * vx).sum(0) / rho.sum(0), (rho * vy).sum(0) / rho.sum(0)
         k = ((np.arange(ARROW_N) + 0.5) / ARROW_N * rho.shape[1]).astype(int)
@@ -266,9 +265,13 @@ for col, (run, i0, title) in enumerate(COLUMNS):
         X, Y = np.meshgrid(c, c)
         gvx, gvy = pvx[np.ix_(k, k)], pvy[np.ix_(k, k)]
         v_ref = V_REF_FIXED.get("Z-1 grid") or nice_round(np.percentile(np.hypot(gvx, gvy), 95))
-        ov = add_arrows(fig, [x0, y_sig, w, h], (X, Y, gvx, gvy), v_ref)
         sinks = np.loadtxt(Z1_SINKS[0], unpack=True) if i0 == Z1_SINKS[1] else (np.empty(0), np.empty(0))
-        add_sinks(ov, *sinks)   # sink positions read off the movie frame at the same time
+        if SIGROW:
+            pa = fig.add_axes([x0, y_sig, w, h]); pa.set_xticks([]); pa.set_yticks([])
+            pa.imshow(sig, origin="lower", extent=(-half, half, -half, half), cmap=CMAP,
+                      norm=mpl.colors.LogNorm(*SIGMA_LIM), interpolation="nearest")
+            ov = add_arrows(fig, [x0, y_sig, w, h], (X, Y, gvx, gvy), v_ref)
+            add_sinks(ov, *sinks)   # sink positions read off the movie frame at the same time
         if XZROW:
             # x-z: Sigma summed along y (axis 1 of [z, y, x]); arrows = density-weighted mean v_x, v_z along y
             sig_xz = rho.sum(axis=1) * dx_cm / 1.989e33 * 3.0857e18 ** 2                # [z, x]
@@ -295,7 +298,7 @@ for col, (run, i0, title) in enumerate(COLUMNS):
         ax_ph.pcolormesh(xe, ye, np.ma.masked_invalid(np.clip(fbar, *PH_FION_LIM)).T, cmap=PH_CMAP,
                          norm=mpl.colors.LogNorm(*PH_FION_LIM), rasterized=True)
         style_phase(ax_ph, first=(col == 0), xlabel=False)
-        fig.text(x0 + w / 2, y_sig + h + 0.2 / FIG_H, title, ha="center", va="bottom")
+        fig.text(x0 + w / 2, TOP_Y + h + 0.2 / FIG_H, title, ha="center", va="bottom")
         print(f"column {col}: 0.1 Zsun grid snapshot {i0}, arrow key {v_ref:g} km/s, Sigma {sig.min():.3g}-{sig.max():.3g} Msun/pc^2, "
               f"M = {sig.sum() * (WIDTH_KPC * 1e3 / sig.shape[0]) ** 2:.3g} Msun")
         continue
@@ -303,7 +306,7 @@ for col, (run, i0, title) in enumerate(COLUMNS):
         pa = fig.add_axes([x0, y_sig, w, h]); pa.set_xticks([]); pa.set_yticks([])
         pa.text(0.5, 0.5, "no data", transform=pa.transAxes, ha="center", va="center", color="gray")
         phase_panel(None, fig, [x0, y_ph, w, hp], first=(col == 0), xlabel=False)
-        fig.text(x0 + w / 2, y_sig + h + 0.2 / FIG_H, title, ha="center", va="bottom")
+        fig.text(x0 + w / 2, TOP_Y + h + 0.2 / FIG_H, title, ha="center", va="bottom")
         print(f"column {col}: placeholder (no run on disk)")
         continue
     i = nearest_valid(run, i0)
@@ -312,22 +315,23 @@ for col, (run, i0, title) in enumerate(COLUMNS):
     vg = velocity_grid(ds)
     v_ref = V_REF_FIXED.get(run) or nice_round(np.percentile(np.hypot(vg[2], vg[3]), 95))
     print(f"{run} snapshot {i:04d}: t = {t:.2f} Myr, arrow key {v_ref:g} km/s")
-    plots.append(sigma_panel(ds, fig, [x0, y_sig, w, h], vg, v_ref))
+    if SIGROW:
+        plots.append(sigma_panel(ds, fig, [x0, y_sig, w, h], vg, v_ref))
     if XZROW:
         xz_panel(fig, [x0, y_xz, w, h], *xz_maps_yt(ds), run)
     if TROW:
         temp_panel(fig, [x0, y_T, w, h], temp_map_yt(ds), run, vg, v_ref, sinks_xy(ds))
     sm_f = phase_panel(ds, fig, [x0, y_ph, w, hp], first=(col == 0), xlabel=False)
-    fig.text(x0 + w / 2, y_sig + h + 0.2 / FIG_H, title or rf"$t = {t:.0f}$ Myr", ha="center", va="bottom")
-    if col == 0:   # vertical 500 pc scale bar left of the first Sigma map, bottom-aligned with it
+    fig.text(x0 + w / 2, TOP_Y + h + 0.2 / FIG_H, title or rf"$t = {t:.0f}$ Myr", ha="center", va="bottom")
+    if col == 0:   # vertical 500 pc scale bar left of the first map in the top row, bottom-aligned with it
         Lv = SCALE_PC / 1e3 / WIDTH_KPC * h
         xb = x0 - 0.25 / FIG_W
-        fig.add_artist(mpl.lines.Line2D([xb, xb], [y_sig, y_sig + Lv], color="k", lw=3, transform=fig.transFigure,
+        fig.add_artist(mpl.lines.Line2D([xb, xb], [TOP_Y, TOP_Y + Lv], color="k", lw=3, transform=fig.transFigure,
                                         solid_capstyle="butt"))
-        for ye in (y_sig, y_sig + Lv):
+        for ye in (TOP_Y, TOP_Y + Lv):
             fig.add_artist(mpl.lines.Line2D([xb - 0.08 / FIG_W, xb + 0.08 / FIG_W], [ye, ye], color="k", lw=3,
                                             transform=fig.transFigure))
-        fig.text(xb - 0.15 / FIG_W, y_sig + Lv / 2, f"{SCALE_PC:.0f} pc", ha="right", va="center", rotation=90,
+        fig.text(xb - 0.15 / FIG_W, TOP_Y + Lv / 2, f"{SCALE_PC:.0f} pc", ha="right", va="center", rotation=90,
                  fontsize=TICK_FS)
 
 # one n label centred under the whole grid
@@ -338,9 +342,12 @@ fig.text(MARGIN["left"] / FIG_W + grid_w / 2, 0.15 / FIG_H, r"$n\ [{\rm cm^{-3}}
 cb_x = (MARGIN["left"] + NCOL * PANEL_IN + (NCOL - 1) * COL_GAP_IN + 0.3) / FIG_W
 cb_w = 0.35 / FIG_W
 cb_gap = 0.2 / FIG_H                 # half the gap between the two bars, so their end tick labels don't collide
-cb1 = fig.colorbar(mpl.cm.ScalarMappable(mpl.colors.LogNorm(*SIGMA_LIM), cmap=CMAP),
-                   cax=fig.add_axes([cb_x, (y_xz if XZROW else y_sig) + cb_gap, cb_w, (2 if XZROW else 1) * h - cb_gap]))
-cb1.set_label(r"$\Sigma\ [M_\odot\,{\rm pc}^{-2}]$")
+cbs = []
+if SIGROW:
+    cb1 = fig.colorbar(mpl.cm.ScalarMappable(mpl.colors.LogNorm(*SIGMA_LIM), cmap=CMAP),
+                       cax=fig.add_axes([cb_x, (y_xz if XZROW else y_sig) + cb_gap, cb_w, (2 if XZROW else 1) * h - cb_gap]))
+    cb1.set_label(r"$\Sigma\ [M_\odot\,{\rm pc}^{-2}]$")
+    cbs.append(cb1)
 if TROW:
     cbT = fig.colorbar(mpl.cm.ScalarMappable(mpl.colors.LogNorm(*T_LIM), cmap=T_CMAP),
                        cax=fig.add_axes([cb_x, y_T + cb_gap, cb_w, h - 2 * cb_gap]))
@@ -349,7 +356,8 @@ if TROW:
 cb2 = fig.colorbar(sm_f, cax=fig.add_axes([cb_x, y_ph, cb_w, hp - cb_gap]))
 cb2.set_label(r"H$^+$ mass fraction", fontsize=TICK_FS)
 cb2.set_ticks([0.01, 0.1, 0.76]); cb2.set_ticklabels(["0.01", "0.1", "0.76"]); cb2.ax.minorticks_off()
-for cb in (cb1, cb2):
+cbs.append(cb2)
+for cb in cbs:
     cb.ax.tick_params(labelsize=TICK_FS, length=8, width=1.5)
 
 os.makedirs(os.path.dirname(OUTFILE), exist_ok=True)
